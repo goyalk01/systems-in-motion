@@ -90,9 +90,9 @@ export default function AboutPage() {
             lines={[
               "Curious about why",
               "systems fail — then",
-              <>
+              <span key="line-3">
                 building ones that hold<span className="text-signal">.</span>
-              </>,
+              </span>,
             ]}
           />
           <Reveal delay={0.35}>

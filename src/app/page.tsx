@@ -36,9 +36,9 @@ export default function HomePage() {
               className="display mt-6 text-[clamp(3.4rem,9.2vw,7.6rem)] text-ink"
               lines={[
                 "Systems",
-                <>
+                <span key="line-2">
                   in motion<span className="text-signal">.</span>
-                </>,
+                </span>,
               ]}
             />
 

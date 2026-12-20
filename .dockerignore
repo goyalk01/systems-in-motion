@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.github
+.playwright-mcp
+*.log
+*.tsbuildinfo
+.env*
+!.env.example
+README.md
+AGENTS.md
+Dockerfile
+.dockerignore

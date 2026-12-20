@@ -28,9 +28,9 @@ export default function WorkPage() {
             className="route-title mt-6 text-ink"
             lines={[
               "All work, with the",
-              <>
+              <span key="line-2">
                 caveats attached<span className="text-signal">.</span>
-              </>,
+              </span>,
             ]}
           />
           <Reveal delay={0.35}>

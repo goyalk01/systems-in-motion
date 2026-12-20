@@ -186,9 +186,9 @@ export default function OpenSourcePage() {
             className="route-title mt-6 max-w-[18ch] text-ink"
             lines={[
               "Small pull requests.",
-              <>
+              <span key="line-2">
                 Merged, upstream<span className="text-signal">.</span>
-              </>,
+              </span>,
             ]}
           />
           <Reveal delay={0.35}>

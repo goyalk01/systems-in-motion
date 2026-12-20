@@ -46,9 +46,9 @@ export default function ContactPage() {
             className="route-title mt-6 max-w-[17ch] text-ink"
             lines={[
               "Let’s talk about a",
-              <>
+              <span key="line-2">
                 system worth building<span className="text-signal">.</span>
-              </>,
+              </span>,
             ]}
           />
           <Reveal delay={0.35}>

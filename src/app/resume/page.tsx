@@ -108,9 +108,9 @@ export default function ResumePage() {
             className="route-title mt-6 text-ink"
             lines={[
               "The one-page version.",
-              <>
+              <span key="line-2">
                 Nothing private<span className="text-signal">.</span>
-              </>,
+              </span>,
             ]}
           />
           <Reveal delay={0.3}>

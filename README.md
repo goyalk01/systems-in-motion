@@ -17,15 +17,29 @@ The project uses Bun (`bun.lock` is the only lockfile).
 
 ## Deployment
 
-The site is a fully static Next.js build with `cacheComponents: true`; any Node host, static host with a Next adapter, or Vercel/Netlify project can serve it.
+The site builds to a standard Next.js production server with `cacheComponents: true` (29 prerendered routes including `/manifest.webmanifest`), so it runs on any Node 20.9+ host, Vercel, Netlify, or the bundled container image.
 
-1. Set `NEXT_PUBLIC_SITE_URL` to the real public origin (for example `https://your-domain.example`) before building, so canonical URLs, `sitemap.xml`, `robots.txt` and JSON-LD emit absolute links. It defaults to `http://localhost:3000` and no deployment URL is assumed in the repository.
+1. Set `NEXT_PUBLIC_SITE_URL` to the real public origin (for example `https://your-domain.example`) before building, so canonical URLs, `sitemap.xml`, `robots.txt`, the web manifest and JSON-LD emit absolute links. Invalid or empty values fall back to `http://localhost:3000`; no deployment URL is assumed in the repository.
 2. Build with `bun run build` and serve with `bun run start` (defaults to port 3000; pass `-p <port>` to change it).
-3. `three` is pinned to `0.182.0` via `package.json` dependencies and `overrides` to keep React Three Fiber free of the `THREE.Clock` deprecation warning introduced in newer releases.
+3. Security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS) and `poweredByHeader: false` are configured in `next.config.ts` and apply on every route.
+4. `three` is pinned to `0.182.0` via `package.json` dependencies and `overrides` to keep React Three Fiber free of the `THREE.Clock` deprecation warning introduced in newer releases.
 
-### CI
+### Docker
 
-`.github/workflows/ci.yml` runs on pushes to `main` / `feat/**` and on pull requests to `main`: it installs with a frozen lockfile, then runs `typecheck`, `lint`, `build`, and a smoke check that the production server answers on `/`. No secrets are required.
+`Dockerfile` builds a multi-stage image (Bun for dependencies/build, Node 22 slim runtime with production-only `node_modules`, non-root user) and serves `next start` on port 3000:
+
+```bash
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://your-domain.example -t systems-in-motion .
+docker run --rm -p 3000:3000 systems-in-motion
+```
+
+`.dockerignore` excludes `node_modules`, `.next`, git metadata, local logs and env files from the build context.
+
+### CI and automation
+
+- `.github/workflows/ci.yml` runs on pushes to `main` / `feat/**`, pull requests to `main`, and manual dispatch. The `verify` job installs with a frozen lockfile, runs `typecheck`, `lint`, `build`, then smoke-tests the production server on `/` and `/manifest.webmanifest`. The `container` job builds the Docker image with Buildx (cached via GitHub Actions) without pushing. No secrets are required.
+- `.github/dependabot.yml` opens monthly grouped updates for Bun dependencies and GitHub Actions.
+- To deploy, connect the repository to your host (Vercel/Netlify detect Next.js automatically) or build and push the Docker image to any container registry, setting `NEXT_PUBLIC_SITE_URL` at build time. Because deployment credentials are account-specific, no deploy workflow with hard-coded targets is committed.
 
 ## Routes
 
@@ -41,7 +55,7 @@ The site is a fully static Next.js build with `cacheComponents: true`; any Node 
 | `/contact` | Channel router (LinkedIn preferred, GitHub, LeetCode) and privacy-boundary diagram; no email, no form |
 | `/resume` | Public-safe, print-ready résumé (`Print / save as PDF`) with a screen-only section rail |
 | `not-found` | Custom 404 with a slow lens sweep |
-| `/sitemap.xml`, `/robots.txt` | Metadata routes |
+| `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` | Metadata routes |
 
 ## Structure
 
