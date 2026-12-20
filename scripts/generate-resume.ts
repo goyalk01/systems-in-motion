@@ -115,8 +115,8 @@ const achievements = [
     rest: " · Top 40 of 130+ teams, advanced to hybrid semifinal round.",
   },
   {
-    title: "Technical team, MUN Club · VIT Bhopal",
-    rest: " · Built event software for committee sessions and auctions.",
+    title: "Technical Lead, MUN Club · VIT Bhopal",
+    rest: " · Oct 2026 – Present. Promoted from Technical Team Core Member (Apr – Sep 2026). Built event software for committee sessions and auctions.",
   },
 ];
 
