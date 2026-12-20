@@ -15,10 +15,16 @@
   --color-ink-2: #b4becf;
   --color-muted: #8f9bad;
   --color-signal: #75f5cf;
+  --color-signal-bright: #8ffbd9;
   --color-signal-ink: #09251d;
+  --color-signal-deep: #2c7f6b;
+  --color-signal-core: #0b3a31;
+  --color-signal-edge: #b9ffec;
+  --color-signal-highlight: #f2fff9;
   --color-aurora: #9e9cff;
   --color-spectral: #5fb6f5;
   --color-warm: #f4c389;
+  --color-warm-ink: #2a1c08;
   --color-danger: #ff888d;
   --color-success: #83e5b3;
 
@@ -269,8 +275,8 @@
   }
 
   .btn-primary:hover {
-    background: #8ffbd9;
-    border-color: #8ffbd9;
+    background: var(--color-signal-bright);
+    border-color: var(--color-signal-bright);
   }
 
   .btn-ghost {
@@ -598,10 +604,10 @@
   overflow: hidden;
   border-radius: var(--radius-control);
   border: 1px solid var(--color-line);
-  background-color: #0b1017;
+  background-color: var(--color-canvas-alt);
   background-image: radial-gradient(
     circle,
-    rgba(180, 190, 207, 0.34) 1.2px,
+    color-mix(in srgb, var(--color-ink-2) 34%, transparent) 1.2px,
     transparent 1.7px
   );
   background-size: 22px 22px;
@@ -622,8 +628,8 @@
 .lab-spot {
   background: radial-gradient(
     circle,
-    rgba(117, 245, 207, 0.3) 0%,
-    rgba(117, 245, 207, 0.08) 44%,
+    color-mix(in srgb, var(--color-signal) 30%, transparent) 0%,
+    color-mix(in srgb, var(--color-signal) 8%, transparent) 44%,
     transparent 70%
   );
 }
@@ -631,7 +637,7 @@
 .lab-spot-dots {
   background-image: radial-gradient(
     circle,
-    #9cffe4 1.6px,
+    var(--color-signal-bright) 1.6px,
     transparent 2.1px
   );
   background-size: 22px 22px;
@@ -730,6 +736,275 @@
   .bench-dot {
     animation: none !important;
     transform: translateX(var(--travel, 100%));
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Instruments & animated schematics                                   */
+/* All animation is CSS-only enhancement: base markup is the complete  */
+/* static diagram, and the reduced-motion block below switches every   */
+/* loop off so the instrument still reads without motion.             */
+/* ------------------------------------------------------------------ */
+
+@keyframes trace-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.trace-flow {
+  stroke-dasharray: 4 6;
+  animation: trace-flow 2.4s linear infinite;
+}
+
+@keyframes trace-flow-slow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.trace-slow {
+  stroke-dasharray: 2 6;
+  animation: trace-flow-slow 4.4s linear infinite;
+}
+
+@keyframes node-ping {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.node-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-ping 3.2s var(--ease-soft) infinite;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pulse-soft {
+  animation: pulse-soft 3.4s ease-in-out infinite;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-spin,
+.orbit-spin-reverse {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: orbit-spin 18s linear infinite;
+}
+
+.orbit-spin-reverse {
+  animation-direction: reverse;
+  animation-duration: 30s;
+}
+
+@keyframes scan-x {
+  0% {
+    left: -24%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.scan-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 18%;
+  opacity: 0;
+  pointer-events: none;
+  animation: scan-x 4.4s var(--ease-soft) infinite;
+}
+
+@keyframes bar-grow {
+  0% {
+    transform: scaleX(0.18);
+  }
+  45%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.bar-grow {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: bar-grow 3.8s var(--ease-soft) infinite;
+}
+
+@keyframes glyph-blink {
+  0%,
+  45%,
+  100% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0.15;
+  }
+}
+
+.glyph-blink {
+  animation: glyph-blink 1.4s steps(1, end) infinite;
+}
+
+@keyframes tick-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.tally-tick {
+  transform-origin: bottom;
+  animation: tick-in 520ms var(--ease-soft) both;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card-in {
+  animation: card-in 520ms var(--ease-soft) both;
+}
+
+@keyframes meter-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.meter-fill {
+  transform-origin: left center;
+  animation: meter-in 900ms var(--ease-soft) both;
+}
+
+.process-step.is-lit [data-node] {
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+  color: var(--color-signal-ink);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-signal) 14%, transparent);
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2.8s ease-out infinite;
+}
+
+.journey-node {
+  transition:
+    transform 300ms var(--ease-soft),
+    box-shadow 300ms var(--ease-soft);
+}
+
+.journey-node.is-lit {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-signal) 16%, transparent);
+}
+
+/* 404: a slow radar sweep across the Signal Lens marks the lost coordinate. */
+@keyframes lens-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lens-sweep {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 276deg,
+    color-mix(in srgb, var(--color-signal) 28%, transparent) 338deg,
+    transparent 360deg
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at center,
+    transparent 0 27%,
+    #000 29% 68%,
+    transparent 70%
+  );
+  mask-image: radial-gradient(
+    circle at center,
+    transparent 0 27%,
+    #000 29% 68%,
+    transparent 70%
+  );
+  opacity: 0.75;
+  animation: lens-sweep 11s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-flow,
+  .trace-slow,
+  .node-ping,
+  .pulse-soft,
+  .orbit-spin,
+  .orbit-spin-reverse,
+  .scan-beam,
+  .bar-grow,
+  .glyph-blink,
+  .tally-tick,
+  .card-in,
+  .meter-fill,
+  .pulse-dot,
+  .lens-sweep {
+    animation: none !important;
+  }
+
+  .scan-beam {
+    display: none !important;
   }
 }
 

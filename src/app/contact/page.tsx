@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Info, Mail, MessageSquare, ShieldCheck } from "lucide-react";
-import { profile, socialMeta } from "@/content/profile";
+import { MessageSquare } from "lucide-react";
+import { profile } from "@/content/profile";
 import { Eyebrow } from "@/components/ui/primitives";
 import { LineHeading, Reveal } from "@/components/motion/Reveal";
-import { MagneticLink } from "@/components/motion/MagneticLink";
+import {
+  ChannelRouter,
+  NoEmailPolicy,
+  PrivacyBoundary,
+} from "@/components/contact/ContactInstruments";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -59,48 +63,9 @@ export default function ContactPage() {
       <div className="container-page">
         {/* Channels ------------------------------------------------------ */}
         <section className="section-tight" aria-label="Contact channels">
-          <ul className="grid gap-4 md:grid-cols-3">
-            {socialMeta.map((social, index) => {
-              const preferred = social.key === "linkedin";
-              return (
-                <Reveal
-                  key={social.key}
-                  as="li"
-                  delay={index * 0.07}
-                  className={
-                    preferred
-                      ? "panel tick-corners relative flex flex-col border-signal/40 p-6 md:p-7"
-                      : "panel tick-corners relative flex flex-col p-6 md:p-7"
-                  }
-                >
-                  {preferred ? (
-                    <span className="absolute right-5 top-5 rounded-full border border-signal/40 bg-signal/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-signal">
-                      Preferred
-                    </span>
-                  ) : null}
-                  <span className="label">0{index + 1}</span>
-                  <h2 className="mt-6 font-display text-2xl font-medium tracking-tight text-ink">
-                    {social.label}
-                  </h2>
-                  <p className="mt-1 font-mono text-xs text-signal">
-                    {social.handle}
-                  </p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
-                    {social.note}
-                  </p>
-                  <MagneticLink
-                    href={social.href}
-                    external
-                    className="btn btn-ghost mt-6 w-full !justify-between !text-sm"
-                    ariaLabel={`Open ${social.label} in a new tab`}
-                  >
-                    Open {social.label}
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </MagneticLink>
-                </Reveal>
-              );
-            })}
-          </ul>
+          <Reveal>
+            <ChannelRouter />
+          </Reveal>
         </section>
 
         {/* What to expect ------------------------------------------------ */}
@@ -136,44 +101,9 @@ export default function ContactPage() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.08} className="space-y-4">
-              <div className="panel p-6 md:p-8">
-                <div className="flex items-center gap-2">
-                  <Mail className="size-4 text-warm" aria-hidden="true" />
-                  <p className="label label-strong">No public email — on purpose</p>
-                </div>
-                <h2 className="mt-4 font-display text-2xl font-medium tracking-tight text-ink">
-                  No address, and no contact form.
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  Email is intentionally not published on this site. There is no
-                  contact form either — so nothing you type is stored, no
-                  submission is simulated, and no message can silently fail.
-                  LinkedIn is the single direct channel for professional
-                  enquiries.
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  If a working email address is published later, it will appear
-                  on this page as a direct link.
-                </p>
-              </div>
-
-              <div className="panel p-6 md:p-8">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="size-4 text-signal" aria-hidden="true" />
-                  <p className="label label-strong">What is not shared here</p>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  Phone numbers, personal and university email addresses, campus
-                  IDs, exact home address and date of birth are excluded from
-                  this site and from its source content.
-                </p>
-                <p className="mt-3 flex gap-2 text-xs leading-relaxed text-muted">
-                  <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-                  For anything code-related, public GitHub issues or pull
-                  requests are the best place to continue a technical thread.
-                </p>
-              </div>
+            <Reveal delay={0.08} className="space-y-5">
+              <NoEmailPolicy />
+              <PrivacyBoundary />
             </Reveal>
           </div>
         </section>

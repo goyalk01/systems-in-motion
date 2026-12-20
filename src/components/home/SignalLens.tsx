@@ -40,30 +40,30 @@ export function SignalLens({ className }: { className?: string }) {
     >
       <defs>
         <radialGradient id="sl-glow" cx="50%" cy="46%" r="52%">
-          <stop offset="0%" stopColor="#75F5CF" stopOpacity="0.16" />
-          <stop offset="52%" stopColor="#75F5CF" stopOpacity="0.04" />
-          <stop offset="100%" stopColor="#75F5CF" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--color-signal)" stopOpacity="0.16" />
+          <stop offset="52%" stopColor="var(--color-signal)" stopOpacity="0.04" />
+          <stop offset="100%" stopColor="var(--color-signal)" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="sl-core" cx="42%" cy="36%" r="68%">
-          <stop offset="0%" stopColor="#EAFFF8" stopOpacity="0.95" />
-          <stop offset="34%" stopColor="#75F5CF" stopOpacity="0.75" />
-          <stop offset="72%" stopColor="#2C7F6B" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#0B3A31" stopOpacity="0.1" />
+          <stop offset="0%" stopColor="var(--color-ink)" stopOpacity="0.95" />
+          <stop offset="34%" stopColor="var(--color-signal)" stopOpacity="0.75" />
+          <stop offset="72%" stopColor="var(--color-signal-deep)" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="var(--color-signal-core)" stopOpacity="0.1" />
         </radialGradient>
         <linearGradient id="sl-ring-a" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#75F5CF" stopOpacity="0.75" />
-          <stop offset="46%" stopColor="#75F5CF" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="#9E9CFF" stopOpacity="0.55" />
+          <stop offset="0%" stopColor="var(--color-signal)" stopOpacity="0.75" />
+          <stop offset="46%" stopColor="var(--color-signal)" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="var(--color-aurora)" stopOpacity="0.55" />
         </linearGradient>
         <linearGradient id="sl-ring-b" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#5FB6F5" stopOpacity="0.5" />
-          <stop offset="50%" stopColor="#5FB6F5" stopOpacity="0.04" />
-          <stop offset="100%" stopColor="#75F5CF" stopOpacity="0.45" />
+          <stop offset="0%" stopColor="var(--color-spectral)" stopOpacity="0.5" />
+          <stop offset="50%" stopColor="var(--color-spectral)" stopOpacity="0.04" />
+          <stop offset="100%" stopColor="var(--color-signal)" stopOpacity="0.45" />
         </linearGradient>
         <linearGradient id="sl-plane" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#75F5CF" stopOpacity="0.16" />
-          <stop offset="55%" stopColor="#75F5CF" stopOpacity="0.03" />
-          <stop offset="100%" stopColor="#9E9CFF" stopOpacity="0.14" />
+          <stop offset="0%" stopColor="var(--color-signal)" stopOpacity="0.16" />
+          <stop offset="55%" stopColor="var(--color-signal)" stopOpacity="0.03" />
+          <stop offset="100%" stopColor="var(--color-aurora)" stopOpacity="0.14" />
         </linearGradient>
         <clipPath id="sl-lens-clip">
           <path d="M360 214 L506 360 L360 506 L214 360 Z" />
@@ -77,7 +77,7 @@ export function SignalLens({ className }: { className?: string }) {
       <circle cx="360" cy="360" r="330" fill="url(#sl-glow)" />
 
       {/* outer graduations */}
-      <g stroke="#B4BECF" strokeOpacity="0.34" strokeWidth="1">
+      <g stroke="var(--color-ink-2)" strokeOpacity="0.34" strokeWidth="1">
         {ticks.map((tick) => (
           <line
             key={tick.key}
@@ -94,7 +94,7 @@ export function SignalLens({ className }: { className?: string }) {
         cy="360"
         r="298"
         fill="none"
-        stroke="#536173"
+        stroke="var(--color-line-strong)"
         strokeOpacity="0.5"
       />
       <circle
@@ -102,7 +102,7 @@ export function SignalLens({ className }: { className?: string }) {
         cy="360"
         r="236"
         fill="none"
-        stroke="#536173"
+        stroke="var(--color-line-strong)"
         strokeOpacity="0.26"
         strokeDasharray="1 7"
       />
@@ -141,7 +141,7 @@ export function SignalLens({ className }: { className?: string }) {
       </g>
 
       {/* axis crosshairs */}
-      <g stroke="#B4BECF" strokeOpacity="0.22">
+      <g stroke="var(--color-ink-2)" strokeOpacity="0.22">
         <line x1="360" y1="24" x2="360" y2="112" />
         <line x1="360" y1="608" x2="360" y2="696" />
         <line x1="24" y1="360" x2="112" y2="360" />
@@ -153,19 +153,19 @@ export function SignalLens({ className }: { className?: string }) {
         <path
           d="M360 214 L506 360 L360 506 L214 360 Z"
           fill="url(#sl-plane)"
-          stroke="#75F5CF"
+          stroke="var(--color-signal)"
           strokeOpacity="0.5"
           strokeWidth="1.2"
         />
         <path
           d="M360 246 L474 360 L360 474 L246 360 Z"
           fill="none"
-          stroke="#75F5CF"
+          stroke="var(--color-signal)"
           strokeOpacity="0.24"
           strokeWidth="0.8"
           strokeDasharray="3 6"
         />
-        <g clipPath="url(#sl-lens-clip)" stroke="#75F5CF" strokeOpacity="0.14">
+        <g clipPath="url(#sl-lens-clip)" stroke="var(--color-signal)" strokeOpacity="0.14">
           {Array.from({ length: 15 }, (_, index) => (
             <line
               key={`h-${index}`}
@@ -191,7 +191,7 @@ export function SignalLens({ className }: { className?: string }) {
           cx="360"
           cy="360"
           r="86"
-          fill="#75F5CF"
+          fill="var(--color-signal)"
           opacity="0.18"
           filter="url(#sl-soft)"
         />
@@ -201,7 +201,7 @@ export function SignalLens({ className }: { className?: string }) {
           cy="360"
           r="58"
           fill="none"
-          stroke="#EAFFF8"
+          stroke="var(--color-ink)"
           strokeOpacity="0.5"
         />
         <circle
@@ -209,19 +209,19 @@ export function SignalLens({ className }: { className?: string }) {
           cy="360"
           r="34"
           fill="none"
-          stroke="#09251D"
+          stroke="var(--color-signal-ink)"
           strokeOpacity="0.4"
           strokeWidth="6"
         />
-        <circle cx="344" cy="342" r="12" fill="#F2FFF9" opacity="0.7" />
+        <circle cx="344" cy="342" r="12" fill="var(--color-signal-highlight)" opacity="0.7" />
         <path
           d="M360 302 L360 418 M302 360 L418 360"
-          stroke="#09251D"
+          stroke="var(--color-signal-ink)"
           strokeOpacity="0.22"
         />
 
         {/* aperture blades */}
-        <g stroke="#75F5CF" strokeOpacity="0.35" fill="none">
+        <g stroke="var(--color-signal)" strokeOpacity="0.35" fill="none">
           <path d="M330 330 L390 330 L360 390 Z" />
           <path d="M390 330 L390 390 L330 390 Z" strokeOpacity="0.18" />
         </g>
@@ -240,7 +240,7 @@ export function SignalLens({ className }: { className?: string }) {
           y1="96"
           x2="360"
           y2="302"
-          stroke="#5FB6F5"
+          stroke="var(--color-spectral)"
           strokeOpacity="0.28"
           strokeDasharray="2 5"
         />
@@ -249,7 +249,7 @@ export function SignalLens({ className }: { className?: string }) {
           y1="264"
           x2="406"
           y2="318"
-          stroke="#75F5CF"
+          stroke="var(--color-signal)"
           strokeOpacity="0.22"
           strokeDasharray="2 5"
         />
@@ -258,7 +258,7 @@ export function SignalLens({ className }: { className?: string }) {
           y1="430"
           x2="304"
           y2="382"
-          stroke="#9E9CFF"
+          stroke="var(--color-aurora)"
           strokeOpacity="0.22"
           strokeDasharray="2 5"
         />
@@ -266,7 +266,7 @@ export function SignalLens({ className }: { className?: string }) {
 
       {/* annotations */}
       <g
-        fill="#8F9BAD"
+        fill="var(--color-muted)"
         fontFamily="var(--font-mono), monospace"
         fontSize="9.5"
         letterSpacing="2.2"
@@ -274,7 +274,7 @@ export function SignalLens({ className }: { className?: string }) {
         <text x="24" y="42">SIGNAL LENS</text>
         <text x="596" y="42">01 / 04</text>
         <text x="524" y="352">FOCUS</text>
-        <line x1="486" y1="356" x2="514" y2="356" stroke="#536173" />
+        <line x1="486" y1="356" x2="514" y2="356" stroke="var(--color-line-strong)" />
       </g>
     </svg>
   );

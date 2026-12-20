@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import type { Group } from "three";
+import { palette } from "@/lib/palette";
 
 function Instrument() {
   const group = useRef<Group>(null);
@@ -18,9 +19,9 @@ function Instrument() {
   return (
     <group ref={group} rotation={[0.18, 0, -0.12]}>
       {[
-        { r: 2.55, rot: [1.22, 0.18, 0.1] as const, color: "#75F5CF", opacity: 0.5 },
-        { r: 2.42, rot: [0.55, 0.9, 0.4] as const, color: "#9E9CFF", opacity: 0.34 },
-        { r: 2.2, rot: [1.7, 0.2, 0.8] as const, color: "#5FB6F5", opacity: 0.26 },
+        { r: 2.55, rot: [1.22, 0.18, 0.1] as const, color: palette.signal, opacity: 0.5 },
+        { r: 2.42, rot: [0.55, 0.9, 0.4] as const, color: palette.aurora, opacity: 0.34 },
+        { r: 2.2, rot: [1.7, 0.2, 0.8] as const, color: palette.spectral, opacity: 0.26 },
       ].map((ring, index) => (
         <mesh key={index} rotation={ring.rot}>
           <torusGeometry args={[ring.r, 0.0045, 8, 220]} />
@@ -34,17 +35,30 @@ function Instrument() {
 
       <mesh>
         <icosahedronGeometry args={[0.78, 1]} />
-        <meshBasicMaterial color="#75F5CF" wireframe transparent opacity={0.42} />
+        <meshBasicMaterial
+          color={palette.signal}
+          wireframe
+          transparent
+          opacity={0.42}
+        />
       </mesh>
 
       <mesh>
         <icosahedronGeometry args={[0.55, 0]} />
-        <meshBasicMaterial color="#0B3A31" transparent opacity={0.9} />
+        <meshBasicMaterial
+          color={palette.signalCore}
+          transparent
+          opacity={0.9}
+        />
       </mesh>
 
       <mesh>
         <sphereGeometry args={[0.14, 24, 24]} />
-        <meshBasicMaterial color="#EAFFF8" transparent opacity={0.9} />
+        <meshBasicMaterial
+          color={palette.signalHighlight}
+          transparent
+          opacity={0.9}
+        />
       </mesh>
 
       {[
@@ -56,7 +70,7 @@ function Instrument() {
         <mesh key={index} position={position as [number, number, number]}>
           <sphereGeometry args={[0.032, 12, 12]} />
           <meshBasicMaterial
-            color={index % 2 === 0 ? "#75F5CF" : "#9E9CFF"}
+            color={index % 2 === 0 ? palette.signal : palette.aurora}
           />
         </mesh>
       ))}

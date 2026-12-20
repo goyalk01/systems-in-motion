@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowUpRight, Compass } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { SignalLens } from "@/components/home/SignalLens";
 
 export const metadata: Metadata = {
@@ -62,14 +62,23 @@ export default function NotFound() {
           </ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-lg opacity-80">
-          <SignalLens />
+        <div className="relative mx-auto w-full max-w-lg opacity-90">
+          <div className="lens-lost relative aspect-square w-full">
+            <SignalLens />
+            <span
+              aria-hidden="true"
+              className="lens-sweep pointer-events-none absolute inset-0 rounded-full"
+            />
+          </div>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 flex items-center justify-center"
           >
-            <span className="panel-flat inline-flex items-center gap-2 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-2 backdrop-blur">
-              <Compass className="size-3.5 text-signal" aria-hidden="true" />
+            <span className="panel-flat inline-flex items-center gap-2.5 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-2 backdrop-blur">
+              <span
+                aria-hidden="true"
+                className="pulse-dot relative size-2 rounded-full bg-warm text-warm"
+              />
               No lock acquired
             </span>
           </div>

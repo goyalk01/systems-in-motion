@@ -7,6 +7,7 @@ import { upstreamContributions } from "@/content/contributions";
 import { Eyebrow } from "@/components/ui/primitives";
 import { LineHeading, Reveal } from "@/components/motion/Reveal";
 import { PrintButton } from "@/components/resume/PrintButton";
+import { ResumeRail } from "@/components/resume/ResumeRail";
 
 export const metadata: Metadata = {
   title: "Résumé",
@@ -85,6 +86,7 @@ const projectBlurbs: Record<string, string[]> = {
 export default function ResumePage() {
   return (
     <div className="pb-24">
+      <ResumeRail />
       <header className="no-print relative overflow-hidden border-b border-line">
         <div
           aria-hidden="true"
@@ -128,7 +130,7 @@ export default function ResumePage() {
       </header>
 
       <div className="container-page mt-10 print:mt-0">
-        <article className="print-sheet panel p-6 sm:p-8 md:p-12">
+        <article id="resume-article" className="print-sheet panel p-6 sm:p-8 md:p-12">
           {/* Identity --------------------------------------------------- */}
           <header className="border-b border-line pb-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -162,7 +164,7 @@ export default function ResumePage() {
           </header>
 
           {/* Summary ---------------------------------------------------- */}
-          <section className="pt-6">
+          <section id="resume-summary" className="scroll-mt-28 pt-6">
             <p className="max-w-none text-sm leading-relaxed text-ink-2">
               Computer Science & Engineering undergraduate ({profile.studyPeriod},
               expected graduation May 2028; CGPA {profile.cgpa} as of 17 December
@@ -174,7 +176,10 @@ export default function ResumePage() {
           </section>
 
           {/* Education -------------------------------------------------- */}
-          <section className="mt-6 border-t border-line pt-5">
+          <section
+            id="resume-education"
+            className="mt-6 scroll-mt-28 border-t border-line pt-5"
+          >
             <h3 className="label label-strong">Education</h3>
             <div className="mt-2 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
               <p className="text-sm font-medium text-ink">
@@ -193,7 +198,10 @@ export default function ResumePage() {
           </section>
 
           {/* Open source ------------------------------------------------ */}
-          <section className="mt-6 border-t border-line pt-5">
+          <section
+            id="resume-open-source"
+            className="mt-6 scroll-mt-28 border-t border-line pt-5"
+          >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="label label-strong">
                 Open-source contributions · merged
@@ -242,7 +250,10 @@ export default function ResumePage() {
           </section>
 
           {/* Projects --------------------------------------------------- */}
-          <section className="mt-6 border-t border-line pt-5">
+          <section
+            id="resume-projects"
+            className="mt-6 scroll-mt-28 border-t border-line pt-5"
+          >
             <h3 className="label label-strong">
               Selected projects · prototypes and merged contributions
             </h3>
@@ -286,7 +297,10 @@ export default function ResumePage() {
           </section>
 
           {/* Skills ----------------------------------------------------- */}
-          <section className="mt-6 border-t border-line pt-5">
+          <section
+            id="resume-skills"
+            className="mt-6 scroll-mt-28 border-t border-line pt-5"
+          >
             <h3 className="label label-strong">Skills</h3>
             <dl className="mt-2 grid gap-1.5 text-sm sm:grid-cols-[9.5rem_1fr]">
               {skillLines.map((line) => (
@@ -299,7 +313,10 @@ export default function ResumePage() {
           </section>
 
           {/* Training --------------------------------------------------- */}
-          <section className="mt-6 border-t border-line pt-5">
+          <section
+            id="resume-training"
+            className="mt-6 scroll-mt-28 border-t border-line pt-5"
+          >
             <h3 className="label label-strong">
               Training · self-reported completion
             </h3>
@@ -342,7 +359,10 @@ export default function ResumePage() {
           </section>
 
           {/* Achievements ---------------------------------------------- */}
-          <section className="mt-6 border-t border-line pt-5">
+          <section
+            id="resume-achievements"
+            className="mt-6 scroll-mt-28 border-t border-line pt-5"
+          >
             <h3 className="label label-strong">
               Hackathons & leadership · labelled
             </h3>

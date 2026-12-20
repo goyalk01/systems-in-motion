@@ -102,7 +102,7 @@ export function CascadePlayground() {
                 y1={a.y * 3.2}
                 x2={b.x * 8}
                 y2={b.y * 3.2}
-                stroke={active ? "#75F5CF" : "#536173"}
+                stroke={active ? "var(--color-signal)" : "var(--color-line-strong)"}
                 strokeOpacity={active ? 0.7 : 0.3}
                 strokeWidth={active ? 1.6 : 1}
                 strokeDasharray={active ? undefined : "3 5"}

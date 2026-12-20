@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight, GraduationCap, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/profile";
 import { Eyebrow, SectionHeader } from "@/components/ui/primitives";
 import { LineHeading, Reveal } from "@/components/motion/Reveal";
 import { MagneticLink } from "@/components/motion/MagneticLink";
+import {
+  AcademicPath,
+  OperatingLoop,
+  SitePipeline,
+  ToolkitBoard,
+} from "@/components/about/AboutInstruments";
 
 export const metadata: Metadata = {
   title: "About",
@@ -164,26 +169,7 @@ export default function AboutPage() {
             />
           </Reveal>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {skillGroups.map((group, index) => (
-              <Reveal
-                key={group.title}
-                delay={index * 0.06}
-                className="panel p-6"
-              >
-                <h3 className="font-display text-xl font-medium tracking-tight text-ink">
-                  {group.title}
-                </h3>
-                <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {group.items.map((item) => (
-                    <li key={item} className="chip">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
+          <ToolkitBoard groups={skillGroups} />
         </section>
 
         {/* Interests ---------------------------------------------------- */}
@@ -195,112 +181,17 @@ export default function AboutPage() {
               title="Three themes that recur in every project."
             />
           </Reveal>
-          <div className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-3">
-            {interests.map((item, index) => (
-              <Reveal
-                key={item.title}
-                as="div"
-                delay={index * 0.07}
-                className="bg-canvas-alt/80 p-6 md:p-7"
-              >
-                <span className="font-mono text-xs tracking-[0.18em] text-signal">
-                  0{index + 1}
-                </span>
-                <h3 className="mt-4 font-display text-xl font-medium tracking-tight text-ink">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {item.body}
-                </p>
-              </Reveal>
-            ))}
-          </div>
+          <OperatingLoop items={interests} />
         </section>
 
         {/* Education + site --------------------------------------------- */}
         <section className="border-t border-line py-16">
           <div className="grid gap-5 lg:grid-cols-2">
-            <Reveal className="panel p-6 md:p-8">
-              <div className="flex items-center justify-between gap-4">
-                <GraduationCap className="size-5 text-signal" aria-hidden="true" />
-                <span className="label">Academic record</span>
-              </div>
-              <h2 className="mt-5 font-display text-2xl font-medium tracking-tight text-ink">
-                {profile.degree}
-              </h2>
-              <p className="mt-2 text-sm text-ink-2">
-                {profile.university} · {profile.studyPeriod}
-              </p>
-              <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
-                <div className="bg-canvas-alt p-4">
-                  <dt className="label">CGPA</dt>
-                  <dd className="mt-1.5 font-display text-2xl font-medium tracking-tight text-ink">
-                    {profile.cgpa}
-                  </dd>
-                  <dd className="mt-1 text-[11px] text-muted">
-                    {profile.cgpaAsOf}
-                  </dd>
-                </div>
-                <div className="bg-canvas-alt p-4">
-                  <dt className="label">Graduating</dt>
-                  <dd className="mt-1.5 font-display text-2xl font-medium tracking-tight text-ink">
-                    2028
-                  </dd>
-                  <dd className="mt-1 text-[11px] text-muted">
-                    Expected · {profile.cohort}
-                  </dd>
-                </div>
-              </dl>
-              <p className="mt-5 text-xs leading-relaxed text-muted">
-                Coursework includes Data Structures & Algorithms, DBMS, Computer
-                Networks, Operating Systems, Cloud Computing, Applied Linear
-                Algebra and Probability & Statistics.
-              </p>
-              <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
-                <MapPin className="size-3.5" aria-hidden="true" />
-                {profile.location}
-              </p>
+            <Reveal>
+              <AcademicPath />
             </Reveal>
-
-            <Reveal delay={0.08} className="panel p-6 md:p-8">
-              <div className="flex items-center justify-between gap-4">
-                <span className="flex size-9 items-center justify-center rounded-lg border border-line bg-canvas-alt font-mono text-[10px] text-signal">
-                  &lt;/&gt;
-                </span>
-                <span className="label">This site</span>
-              </div>
-              <h2 className="mt-5 font-display text-2xl font-medium tracking-tight text-ink">
-                Systems in Motion, built as a small system.
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                The portfolio itself is part of the argument. It is a Next.js
-                App Router application with strict TypeScript, self-hosted
-                variable fonts, and hand-authored SVG schematics instead of
-                staged product screenshots.
-              </p>
-              <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-ink-2">
-                {[
-                  "GSAP + ScrollTrigger for reveal and scrub work, scoped and cleaned up per component.",
-                  "One Lenis instance driven by GSAP’s ticker, enabled only for fine pointers with motion allowed.",
-                  "An SVG Signal Lens renders first; a React Three Fiber layer mounts only after idle, with WebGL available, and never blocks content.",
-                  "Every continuous or scroll-linked motion has a reduced-motion path, and the interactive schematics are keyboard operable.",
-                ].map((line) => (
-                  <li key={line} className="flex gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 size-1.5 shrink-0 rounded-full bg-signal"
-                    />
-                    {line}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/lab"
-                className="link-underline mt-6 inline-flex text-sm font-medium text-signal"
-              >
-                Try the Lab demos
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
+            <Reveal delay={0.08}>
+              <SitePipeline />
             </Reveal>
           </div>
         </section>
