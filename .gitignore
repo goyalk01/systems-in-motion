@@ -46,3 +46,6 @@ next-env.d.ts
 *.log
 server.log
 build.log
+
+# generated agent instructions
+AGENTS.md

@@ -105,8 +105,6 @@ Pass `--build-arg NEXT_PUBLIC_SITE_URL=https://your-domain.example` when buildin
 | [`src/lib/palette.ts`](src/lib/palette.ts) | Three.js colors mirrored from the Onyx Red CSS tokens. |
 | [`scripts/generate-resume.ts`](scripts/generate-resume.ts) | The reproducible résumé PDF generator. |
 
-See the [Onyx Evolution report](docs/final-report.md) for implementation notes and the recorded browser checks.
-
 ---
 
 <div align="center">
