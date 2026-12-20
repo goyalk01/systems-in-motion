@@ -6,11 +6,10 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Briefcase, CodeXml, GitBranch } from "lucide-react";
 import { navItems, secondaryNav, site } from "@/lib/site";
 import { profile } from "@/content/profile";
-import { coordinatesLabel } from "@/lib/utils";
 
 /**
- * Footer keeps the "signal" metaphor literal: a live UTC clock and the local
- * coordinates, both labelled, plus the same honest link set used everywhere.
+ * Footer keeps the "signal" metaphor literal: a live UTC clock plus the same
+ * link set used everywhere.
  */
 export function Footer() {
   const pathname = usePathname();
@@ -59,7 +58,6 @@ export function Footer() {
                 <span className="status-dot" aria-hidden="true" />
                 {clock ? `${clock} UTC` : "— UTC"}
               </span>
-              <span>{coordinatesLabel()}</span>
             </p>
           </div>
 
@@ -160,7 +158,7 @@ export function Footer() {
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {profile.name}. Built and maintained by hand.</p>
           <p className="font-mono text-[10px] uppercase tracking-[0.16em]">
-            Next.js · GSAP · Signal Graphite
+            Next.js · GSAP · Onyx Red
           </p>
         </div>
       </div>

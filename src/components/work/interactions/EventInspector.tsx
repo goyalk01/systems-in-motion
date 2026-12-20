@@ -55,7 +55,7 @@ export function EventInspector({ data }: { data: EventStreamInteraction }) {
                 >
                   {event.id}
                 </span>
-                <span className="min-w-0 flex-1 truncate font-mono text-xs text-ink">
+                <span className="min-w-0 flex-1 break-all text-left font-mono text-[11px] leading-relaxed text-ink">
                   {event.raw}
                 </span>
                 <span

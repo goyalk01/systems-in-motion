@@ -1,6 +1,7 @@
-import { Boxes, Cpu, ShieldCheck, Sparkles, ArrowRight } from "lucide-react";
+import { Boxes, Cpu, GitMerge, ShieldCheck, ArrowRight } from "lucide-react";
 import { profile } from "@/content/profile";
 import { allProjects } from "@/content/projects";
+import { upstreamContributions, ownedContributions } from "@/content/contributions";
 import { Eyebrow } from "@/components/ui/primitives";
 import { MagneticLink } from "@/components/motion/MagneticLink";
 import { cx } from "@/lib/utils";
@@ -37,14 +38,14 @@ function Ticks({
 }
 
 /**
- * Evidence strip: the four figures are encoded as instruments rather than
- * identical boxes — a tick per merged PR, a tick per documented build (five
- * flagship, nine archive), a CGPA bar and a 2024–2028 programme timeline.
- * Values are real; CSS only fills them in, and reduced motion shows them full.
+ * Numbers strip: the figures below are encoded as instruments — a tick per
+ * merged PR and per documented build. Values come from the content layer;
+ * CSS only fills them in, and reduced motion shows them full.
  */
 export function EvidenceTally() {
   const flagship = allProjects.filter((project) => project.featured).length;
   const archive = allProjects.length - flagship;
+  const externalRepos = new Set(upstreamContributions.map((item) => item.repo));
 
   return (
     <div className="container-page">
@@ -55,16 +56,15 @@ export function EvidenceTally() {
         />
         <div className="relative grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <Eyebrow index="04">Evidence, not adjectives</Eyebrow>
+            <Eyebrow index="04">By the numbers</Eyebrow>
             <h2 className="section-title mt-5">
-              Numbers you can
+              A record you can
               <br />
               check at the source.
             </h2>
             <p className="prose-editorial mt-4 text-base">
-              Every figure below resolves to a public repository, a merged pull
-              request or the academic record I maintain. Nothing here is a
-              usage metric.
+              Every figure below resolves to a public repository or a merged
+              pull request.
             </p>
             <MagneticLink
               href="/open-source"
@@ -83,7 +83,8 @@ export function EvidenceTally() {
                   Merged upstream pull requests
                 </span>
                 <span className="mt-1 block text-xs text-muted">
-                  Reviewed changes across four repositories I do not own
+                  Reviewed changes across {externalRepos.size} repositories I do
+                  not own
                 </span>
               </dt>
               <dd className="font-display text-3xl font-medium tracking-tight text-ink md:text-4xl">
@@ -98,7 +99,7 @@ export function EvidenceTally() {
               <dt className="min-w-0">
                 <span className="label flex items-center gap-2">
                   <Boxes className="size-3.5 text-signal" aria-hidden="true" />
-                  Documented builds in the archive
+                  Documented builds
                 </span>
                 <span className="mt-1 block text-xs text-muted">
                   {flagship} flagship builds · {archive} archive case studies
@@ -118,23 +119,21 @@ export function EvidenceTally() {
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-3 py-4">
               <dt className="min-w-0">
                 <span className="label flex items-center gap-2">
-                  <Sparkles className="size-3.5 text-signal" aria-hidden="true" />
-                  CGPA
+                  <GitMerge className="size-3.5 text-signal" aria-hidden="true" />
+                  Merged PRs in my repositories
                 </span>
                 <span className="mt-1 block text-xs text-muted">
-                  {profile.cgpaAsOf}
+                  Kept separate from upstream contributions
                 </span>
               </dt>
               <dd className="font-display text-3xl font-medium tracking-tight text-ink md:text-4xl">
-                {profile.cgpa}
+                {ownedContributions.length}
               </dd>
               <dd className="col-span-2 m-0">
-                <span
-                  aria-hidden="true"
-                  className="relative block h-2.5 w-full overflow-hidden rounded-[2px] bg-line"
-                >
-                  <span className="meter-fill block h-full w-[88.3%] rounded-[2px] bg-gradient-to-r from-signal to-spectral" />
-                </span>
+                <Ticks
+                  count={ownedContributions.length}
+                  accent="spectral"
+                />
               </dd>
             </div>
 
@@ -142,27 +141,19 @@ export function EvidenceTally() {
               <dt className="min-w-0">
                 <span className="label flex items-center gap-2">
                   <Cpu className="size-3.5 text-signal" aria-hidden="true" />
-                  Expected graduation
+                  Repositories contributed to
                 </span>
                 <span className="mt-1 block text-xs text-muted">
-                  B.Tech CSE · {profile.cohort} · {profile.studyPeriod}
+                  {Array.from(externalRepos)
+                    .map((repo) => repo.split("/")[1])
+                    .join(" · ")}
                 </span>
               </dt>
               <dd className="font-display text-3xl font-medium tracking-tight text-ink md:text-4xl">
-                2028
+                {externalRepos.size}
               </dd>
               <dd className="col-span-2 m-0">
-                <span
-                  aria-hidden="true"
-                  className="relative block h-2.5 w-full overflow-hidden rounded-[2px] bg-line"
-                >
-                  <span className="meter-fill block h-full w-[62%] rounded-[2px] bg-gradient-to-r from-spectral to-aurora" />
-                </span>
-                <span className="mt-1.5 flex justify-between font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-                  <span>2024 · start</span>
-                  <span>now</span>
-                  <span>2028 · expected</span>
-                </span>
+                <Ticks count={externalRepos.size} />
               </dd>
             </div>
           </dl>

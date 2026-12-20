@@ -39,7 +39,7 @@ export function buildSearchIndex(): SearchEntry[] {
       group: "Pages" as const,
       meta:
         item.href === "/resume"
-          ? "Public-safe résumé with print support"
+          ? "Résumé with PDF download and print support"
           : "How to get in touch",
       keywords: `${item.label} contact resume`.toLowerCase(),
     })),

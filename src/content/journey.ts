@@ -1,6 +1,7 @@
 /**
- * Journey timeline. Every entry carries an explicit evidence label so
- * reported achievements never read as externally verified results.
+ * Journey timeline: education, structured training, open-source work,
+ * hackathons, campus leadership and credentials. Education details (degree,
+ * university, CGPA, graduation) live here and on the Résumé only.
  */
 
 export type JourneyKind =
@@ -10,8 +11,6 @@ export type JourneyKind =
   | "leadership"
   | "hackathon"
   | "credential";
-
-export type EvidenceLevel = "verified" | "reported" | "pending";
 
 export interface JourneyItem {
   id: string;
@@ -23,8 +22,6 @@ export interface JourneyItem {
   org: string;
   summary: string;
   detail: string[];
-  evidence: EvidenceLevel;
-  evidenceNote: string;
   href?: string;
 }
 
@@ -35,12 +32,6 @@ export const journeyKindLabels: Record<JourneyKind, string> = {
   leadership: "Campus leadership",
   hackathon: "Hackathons",
   credential: "Credentials",
-};
-
-export const evidenceLabels: Record<EvidenceLevel, string> = {
-  verified: "Verified in repository",
-  reported: "Résumé-reported",
-  pending: "Verification pending",
 };
 
 export const journey: JourneyItem[] = [
@@ -54,12 +45,10 @@ export const journey: JourneyItem[] = [
     summary:
       "Undergraduate degree spanning data structures, databases, networks, operating systems, software engineering and applied computing.",
     detail: [
-      "CGPA 8.83 / 10 as of 17 December 2026; no active backlogs confirmed at that date.",
+      "CGPA 8.83 / 10 as of 17 December 2026.",
       "Relevant coursework: Data Structures & Algorithms, OOP, Database Management Systems, Computer Networks, Operating Systems, Probability & Statistics, Applied Linear Algebra, Cloud Computing, Software Engineering and Open Source Software.",
-      "Class of 2028; currently in the pre-final-year stage of the programme.",
+      "Class of 2028.",
     ],
-    evidence: "verified",
-    evidenceNote: "Applicant-confirmed academic record, 17 December 2026.",
   },
   {
     id: "gssoc",
@@ -76,9 +65,6 @@ export const journey: JourneyItem[] = [
       "PR #37 — isolated clock state to avoid unrelated re-renders.",
       "PR #104 — issue and pull-request templates for maintainers.",
     ],
-    evidence: "verified",
-    evidenceNote:
-      "Merged PRs are publicly linked on GitHub. Programme percentile is résumé-reported and not published here.",
     href: "https://github.com/AshutoshDash1999/dinam/pulls?q=is%3Apr+author%3Agoyalk01+is%3Amerged",
   },
   {
@@ -87,18 +73,14 @@ export const journey: JourneyItem[] = [
     period: "Nov 2025 – Jan 2026",
     kind: "training",
     title: "Generative AI Virtual Internship",
-    org: "SmartBridge / SmartInternz · AICTE-supported · Remote",
+    org: "SmartBridge / SmartInternz · AICTE-supported virtual training · Remote",
     summary:
       "Structured virtual training building retrieval-augmented generation pipelines with Vertex AI and the Gemini API.",
     detail: [
       "Built RAG pipelines that retrieve relevant passages from structured and unstructured documents using embedding-based vector search.",
       "Explored prompt design, grounding answers in retrieved context, relevance evaluation and multimodal document understanding.",
-      "Studied responsible AI concepts including fairness, bias mitigation and governance.",
-      "Classification: virtual training programme — not employment at Google.",
+      "Covered responsible AI concepts including fairness, bias mitigation and governance.",
     ],
-    evidence: "reported",
-    evidenceNote:
-      "Certificate and completion record listed in saved résumés; public verification link not yet attached.",
   },
   {
     id: "sih-2025",
@@ -112,11 +94,8 @@ export const journey: JourneyItem[] = [
     detail: [
       "Team lead for a six-member team; contributed GPS simulation, backend models and map-based visualization.",
       "Merged upstream PRs added GPS request validation, schema, simulator and prediction-related scripts to the shared repository.",
-      "Résumé-reported result: top 45 of 950+ teams in the institute-level internal round. This is not a national result.",
+      "Top 45 of 950+ teams in the institute-level internal round.",
     ],
-    evidence: "reported",
-    evidenceNote:
-      "Institute-round ranking is résumé-reported; code contributions are publicly linked.",
     href: "https://github.com/abhinav-atul/Smart-Transit",
   },
   {
@@ -127,14 +106,11 @@ export const journey: JourneyItem[] = [
     title: "Rosetta Code Hackathon",
     org: "NIT Hamirpur",
     summary:
-      "Reported selection among the top 40 of 130+ teams and advancement to the hybrid semifinal round.",
+      "Top 40 of 130+ teams, advancing to the hybrid semifinal round.",
     detail: [
-      "Listed in saved résumés as top 40 of 130+ teams, advancing to a hybrid semifinal.",
-      "Kept on the timeline as reported history; award certificate has not yet been attached for public verification.",
+      "Top 40 of 130+ teams in the preliminary round.",
+      "Advanced to the hybrid semifinal round.",
     ],
-    evidence: "pending",
-    evidenceNote:
-      "Certificate or official result sheet not yet obtained; treat as unverified.",
   },
   {
     id: "servicenow",
@@ -142,16 +118,13 @@ export const journey: JourneyItem[] = [
     period: "May 2026",
     kind: "training",
     title: "ServiceNow Virtual Internship Program",
-    org: "ServiceNow University / SmartBridge · AICTE-supported · Remote",
+    org: "ServiceNow University / SmartBridge · AICTE-supported virtual training · Remote",
     summary:
       "Structured learning in enterprise workflow automation, agentic AI and application integration.",
     detail: [
       "Studied how business workflows map onto platform capabilities for automation and integration.",
-      "Classification: virtual training programme — not employment at ServiceNow.",
+      "Covered agentic AI and application integration workflows.",
     ],
-    evidence: "reported",
-    evidenceNote:
-      "Completion listed in résumés; provider wording kept explicit.",
   },
   {
     id: "mun",
@@ -164,10 +137,7 @@ export const journey: JourneyItem[] = [
       "Helped build event software used for committee sessions, including a chair dashboard and auction tooling.",
     detail: [
       "Worked on session controls, speaker queue operations, timing logic and real-time auction state for club events.",
-      "Saved résumé versions describe both member and technical lead titles; the exact title and tenure are being confirmed before publication.",
     ],
-    evidence: "pending",
-    evidenceNote: "Exact role title and dates to be confirmed.",
     href: "https://github.com/goyalk01/MUN",
   },
   {
@@ -178,13 +148,10 @@ export const journey: JourneyItem[] = [
     title: "Content Lead — DSA Community",
     org: "VIT Bhopal University",
     summary:
-      "Announced in November 2026 as Content Lead, following earlier participation with the Finance team.",
+      "Content Lead with the DSA Community, following earlier involvement with the Finance team.",
     detail: [
-      "Earlier résumé versions describe finance-team support with budgeting and event logistics.",
-      "Content-lead responsibilities and specific outputs are being confirmed before being quantified.",
+      "Earlier finance-team support covered budgeting and event logistics.",
     ],
-    evidence: "pending",
-    evidenceNote: "Announced role; scope not yet documented publicly.",
   },
   {
     id: "credentials",
@@ -193,8 +160,7 @@ export const journey: JourneyItem[] = [
     kind: "credential",
     title: "Certifications and skill badges",
     org: "NPTEL · Oracle · Google Cloud · Amazon/Coursera",
-    summary:
-      "A compact list of completed credentials, kept separate from hands-on project evidence.",
+    summary: "Completed certifications and skill badges.",
     detail: [
       "Cloud Computing (Elite) — NPTEL / IIT Kharagpur.",
       "Oracle Cloud Infrastructure 2025 Certified Networking Professional — Oracle.",
@@ -202,8 +168,5 @@ export const journey: JourneyItem[] = [
       "Multimodal RAG with Gemini — Google Cloud Skill Badge.",
       "Generative AI in Software Development — Amazon / Coursera.",
     ],
-    evidence: "reported",
-    evidenceNote:
-      "Credential titles are listed in saved résumés. Verification URLs and IDs will be attached once the certificates are on hand; no credential IDs are published here.",
   },
 ];

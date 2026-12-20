@@ -168,7 +168,7 @@ export function CommandPalette({
                                   aria-hidden="true"
                                 />
                               </span>
-                              <span className="mt-0.5 block truncate text-xs text-muted">
+                              <span className="mt-0.5 block break-words text-xs leading-relaxed text-muted">
                                 {entry.meta}
                               </span>
                             </span>

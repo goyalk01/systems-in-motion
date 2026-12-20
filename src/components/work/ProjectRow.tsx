@@ -61,7 +61,7 @@ export function ProjectRow({
               slug={`row-${project.slug}`}
             />
           </span>
-          <span className="flex size-10 items-center justify-center rounded-full border border-line text-ink-2 transition-all duration-300 group-hover:border-signal group-hover:bg-signal group-hover:text-signal-ink">
+          <span className="card-arrow flex size-10 items-center justify-center rounded-full border border-line text-ink-2 transition-all duration-300 group-hover:border-signal group-hover:bg-signal group-hover:text-signal-ink">
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </span>
         </span>

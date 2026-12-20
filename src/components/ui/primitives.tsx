@@ -87,7 +87,7 @@ export function StatusPill({
           status === "merged-contribution" ? "bg-aurora" : "bg-signal",
         )}
       />
-      {status === "merged-contribution" ? "Merged contribution" : "Prototype"}
+      {status === "merged-contribution" ? "Merged contribution" : "Independent build"}
       {note ? <span className="sr-only"> — {note}</span> : null}
     </span>
   );

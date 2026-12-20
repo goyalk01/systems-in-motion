@@ -123,7 +123,7 @@ export function MobileNavigation({ onClose }: { onClose: () => void }) {
           </ul>
 
           <p className="label">
-            {profile.location} · 23.2599° N / 77.4126° E
+            Software Engineer · Systems Builder
           </p>
         </div>
       </div>

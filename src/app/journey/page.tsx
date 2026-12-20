@@ -1,44 +1,16 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, CheckCircle2, Clock3, FileText } from "lucide-react";
-import {
-  evidenceLabels,
-  journey,
-  journeyKindLabels,
-  type EvidenceLevel,
-} from "@/content/journey";
+import { ArrowUpRight } from "lucide-react";
+import { journey, journeyKindLabels } from "@/content/journey";
 import { Eyebrow } from "@/components/ui/primitives";
 import { LineHeading, Reveal } from "@/components/motion/Reveal";
 import { MagneticLink } from "@/components/motion/MagneticLink";
-import { EvidenceLedger } from "@/components/journey/EvidenceLedger";
 import { JourneyRail } from "@/components/journey/JourneyRail";
-import { cx } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Journey",
   description:
-    "Education, structured training, open-source contributions and campus leadership — each entry labelled with its evidence status.",
+    "Education, structured training, open-source contributions, hackathons and campus leadership.",
   alternates: { canonical: "/journey" },
-};
-
-const evidenceStyle: Record<
-  EvidenceLevel,
-  { badge: string; dot: string; icon: typeof CheckCircle2 }
-> = {
-  verified: {
-    badge: "border-signal/40 bg-signal/10 text-signal",
-    dot: "bg-signal",
-    icon: CheckCircle2,
-  },
-  reported: {
-    badge: "border-warm/40 bg-warm/10 text-warm",
-    dot: "bg-warm",
-    icon: FileText,
-  },
-  pending: {
-    badge: "border-line-strong bg-surface text-ink-2",
-    dot: "bg-line-strong",
-    icon: Clock3,
-  },
 };
 
 export default function JourneyPage() {
@@ -55,115 +27,43 @@ export default function JourneyPage() {
             as="h1"
             className="route-title mt-6 max-w-[16ch] text-ink"
             lines={[
-              "A record in progress,",
+              "A journey",
               <span key="line-2">
-                labelled honestly<span className="text-signal">.</span>
+                in motion<span className="text-signal">.</span>
               </span>,
             ]}
           />
           <Reveal delay={0.35}>
             <p className="prose-editorial mt-8 text-lg">
-              Everything below is part of my academic or professional journey so
-              far. Each entry carries an evidence label: public links where they
-              exist, and an explicit “reported” or “pending” mark where the only
-              source is my own résumé.
+              Education, structured training, open-source contributions and
+              campus work — the milestones that have shaped how I build
+              systems.
             </p>
-          </Reveal>
-
-          <Reveal delay={0.45}>
-            <EvidenceLedger />
           </Reveal>
         </div>
       </header>
 
       <div className="container-page py-14 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
-          <aside className="lg:sticky lg:top-24 lg:self-start">
-            <p className="label">Legend</p>
-            <dl className="mt-4 space-y-4 text-sm">
-              {(
-                [
-                  [
-                    "verified",
-                    "A public repository, merged pull request or the academic record confirms the core claim.",
-                  ],
-                  [
-                    "reported",
-                    "The item appears in my saved résumé or training record, but the supporting certificate or link is not attached here yet.",
-                  ],
-                  [
-                    "pending",
-                    "Listed for continuity, but the role detail, result or certificate is still being confirmed. Treat it as unverified.",
-                  ],
-                ] as const
-              ).map(([level, text]) => {
-                const style = evidenceStyle[level];
-                return (
-                  <div key={level}>
-                    <dt className="flex items-center gap-2 font-medium text-ink">
-                      <span
-                        aria-hidden="true"
-                        className={cx("size-2 rounded-full", style.dot)}
-                      />
-                      {evidenceLabels[level]}
-                    </dt>
-                    <dd className="mt-1 text-xs leading-relaxed text-muted">
-                      {text}
-                    </dd>
-                  </div>
-                );
-              })}
-            </dl>
-            <div className="mt-8 border-t border-line pt-5">
-              <p className="text-xs leading-relaxed text-muted">
-                Private details such as phone numbers, personal email addresses,
-                university IDs and exact home address are never published.
-              </p>
-              <MagneticLink
-                href="/open-source"
-                className="link-underline mt-4 text-sm font-medium text-signal"
-              >
-                Merged PR record
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </MagneticLink>
-            </div>
-          </aside>
-
-          <div>
-            <Reveal>
-              <JourneyRail>
-                {journey.map((item, index) => {
-                  const style = evidenceStyle[item.evidence];
-                  const Icon = style.icon;
-                  return (
-                    <Reveal
-                      key={item.id}
-                      as="li"
-                      delay={Math.min(index * 0.04, 0.2)}
-                      className="relative"
-                    >
-                      <span
-                        aria-hidden="true"
-                        data-journey-node
-                        className={cx(
-                          "journey-node absolute -left-[calc(1.5rem+5px)] top-7 size-2.5 rounded-full ring-4 ring-canvas md:-left-[calc(2rem+5px)]",
-                          style.dot,
-                        )}
-                      />
+        <div className="max-w-4xl">
+          <Reveal>
+            <JourneyRail>
+              {journey.map((item, index) => (
+                <Reveal
+                  key={item.id}
+                  as="li"
+                  delay={Math.min(index * 0.04, 0.2)}
+                  className="relative"
+                >
+                  <span
+                    aria-hidden="true"
+                    data-journey-node
+                    className="journey-node absolute -left-[calc(1.5rem+5px)] top-7 size-2.5 rounded-full bg-signal ring-4 ring-canvas md:-left-[calc(2rem+5px)]"
+                  />
                   <article className="panel p-6 md:p-7">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                       <span className="label text-ink-2">{item.period}</span>
                       <span className="label">·</span>
                       <span className="label">{journeyKindLabels[item.kind]}</span>
-                      <span
-                        className={cx(
-                          "ml-auto inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em]",
-                          style.badge,
-                        )}
-                      >
-                        <Icon className="size-3" aria-hidden="true" />
-                        {evidenceLabels[item.evidence]}
-                      </span>
                     </div>
 
                     <h2 className="mt-4 font-display text-2xl font-medium tracking-tight text-ink">
@@ -189,12 +89,8 @@ export default function JourneyPage() {
                       ))}
                     </ul>
 
-                    <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4">
-                      <p className="text-xs leading-relaxed text-muted">
-                        <span className="label mr-2">Evidence</span>
-                        {item.evidenceNote}
-                      </p>
-                      {item.href ? (
+                    {item.href ? (
+                      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4">
                         <MagneticLink
                           href={item.href}
                           external
@@ -203,15 +99,13 @@ export default function JourneyPage() {
                           Public link
                           <ArrowUpRight className="size-3" aria-hidden="true" />
                         </MagneticLink>
-                      ) : null}
-                    </div>
+                      </div>
+                    ) : null}
                   </article>
                 </Reveal>
-              );
-            })}
-              </JourneyRail>
-            </Reveal>
-          </div>
+              ))}
+            </JourneyRail>
+          </Reveal>
         </div>
       </div>
     </div>

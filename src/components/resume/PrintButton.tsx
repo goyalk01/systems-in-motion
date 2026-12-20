@@ -7,10 +7,10 @@ export function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="btn btn-primary no-print"
+      className="btn btn-ghost no-print"
     >
       <Printer className="size-4" aria-hidden="true" />
-      Print / save as PDF
+      Print résumé
     </button>
   );
 }

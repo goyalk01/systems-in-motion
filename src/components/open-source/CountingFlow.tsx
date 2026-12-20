@@ -50,12 +50,18 @@ export function CountingFlow() {
   const label = `Counting flow: an opened pull request passes a merge gate. Closed or unmerged work and issues branch off and are never counted. Merged pull requests pass an external-repository gate: ${upstream} merged upstream pull requests across ${externalRepos} external repositories count as upstream; ${owned} merged in owned repositories are kept separate.`;
 
   return (
-    <svg
-      viewBox="0 0 720 170"
-      role="img"
-      aria-label={label}
-      className="h-auto w-full"
+    <div
+      role="group"
+      aria-label="Counting flow diagram. On small screens, scroll horizontally to pan."
+      tabIndex={0}
+      className="diagram-scroll -mx-1 overflow-x-auto px-1"
     >
+      <svg
+        viewBox="0 0 720 170"
+        role="img"
+        aria-label={label}
+        className="h-auto w-full min-w-[680px] md:min-w-0"
+      >
       {/* source ------------------------------------------------------- */}
       <rect
         x="8"
@@ -260,8 +266,9 @@ export function CountingFlow() {
         fontFamily={mono}
         letterSpacing="0.6"
       >
-        kept separate · not external validation
+        kept separate from upstream
       </text>
     </svg>
+    </div>
   );
 }

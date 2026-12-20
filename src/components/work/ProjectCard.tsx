@@ -22,7 +22,7 @@ export function ProjectCard({
   const accent = accentText[project.accent];
 
   return (
-    <article className="panel tick-corners group relative flex h-full flex-col overflow-hidden transition-colors duration-500 hover:border-signal/35">
+    <article className="panel card-lift tick-corners group relative flex h-full flex-col overflow-hidden">
       <div
         aria-hidden="true"
         className="relative aspect-[16/9] overflow-hidden border-b border-line bg-canvas-alt"
@@ -84,7 +84,7 @@ export function ProjectCard({
           <span className="label">{project.role.split(" · ")[0]}</span>
           <span
             className={cx(
-              "flex size-9 items-center justify-center rounded-full border border-line text-ink-2 transition-all duration-300 group-hover:border-signal group-hover:bg-signal group-hover:text-signal-ink",
+              "card-arrow flex size-9 items-center justify-center rounded-full border border-line text-ink-2 transition-all duration-300 group-hover:border-signal group-hover:bg-signal group-hover:text-signal-ink",
             )}
           >
             <ArrowUpRight className="size-4" aria-hidden="true" />

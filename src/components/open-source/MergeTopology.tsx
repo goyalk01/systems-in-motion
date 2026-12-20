@@ -39,12 +39,18 @@ export function MergeTopology({
   const ownedMid = (ownedY(0) + ownedY(owned.length - 1)) / 2;
 
   return (
-    <svg
-      viewBox="0 0 720 304"
-      role="img"
-      aria-label={`Merge topology: ${upstreamTotal} merged pull requests across ${upstream.length} external repositories route into the upstream count; ${ownedTotal} merged pull requests in owned repositories route to a separate counter; ${excludedPrCount} closed unmerged pull requests and ${excludedIssueCount} issue report are blocked from every count.`}
-      className="h-auto w-full"
+    <div
+      role="group"
+      aria-label="Merge topology diagram. On small screens, scroll horizontally to pan."
+      tabIndex={0}
+      className="diagram-scroll -mx-1 overflow-x-auto px-1"
     >
+      <svg
+        viewBox="0 0 720 304"
+        role="img"
+        aria-label={`Merge topology: ${upstreamTotal} merged pull requests across ${upstream.length} external repositories route into the upstream count; ${ownedTotal} merged pull requests in owned repositories route to a separate counter; ${excludedPrCount} closed unmerged pull requests and ${excludedIssueCount} issue report are blocked from every count.`}
+        className="h-auto w-full min-w-[680px] md:min-w-0"
+      >
       {/* upstream lanes ------------------------------------------------ */}
       {upstream.map(([repo, group], index) => {
         const cy = upstreamY(index);
@@ -287,13 +293,23 @@ export function MergeTopology({
       </text>
       <text
         x="478"
-        y="198"
+        y="189"
         fill="var(--color-ink-2)"
         fontSize="9"
         fontFamily={mono}
-        letterSpacing="0.8"
+        letterSpacing="0.6"
       >
-        kept separate · not external validation
+        owned repositories
+      </text>
+      <text
+        x="478"
+        y="201"
+        fill="var(--color-muted)"
+        fontSize="8.5"
+        fontFamily={mono}
+        letterSpacing="0.4"
+      >
+        kept separate from upstream
       </text>
 
       {/* excluded lane ------------------------------------------------- */}
@@ -375,5 +391,6 @@ export function MergeTopology({
         0 counted · {excludedPrCount} closed PRs + {excludedIssueCount} issue
       </text>
     </svg>
+    </div>
   );
 }

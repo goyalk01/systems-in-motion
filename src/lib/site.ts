@@ -9,20 +9,20 @@ export const site = {
   name: "Krish Goyal",
   title: "Krish Goyal — Systems in Motion",
   description:
-    "Portfolio of Krish Goyal, a Computer Science & Engineering undergraduate at VIT Bhopal building full-stack software, backend services and applied AI systems.",
+    "Portfolio of Krish Goyal, a software engineer and systems builder creating full-stack products, backend services and applied AI systems.",
   shortDescription:
-    "Software engineering × applied AI. Full-stack products, backend services and applied AI systems.",
+    "Software Engineer · Systems Builder. Full-stack products, backend services and applied AI systems.",
   url: siteUrl,
   locale: "en_IN",
   creator: "Krish Goyal",
   keywords: [
     "Krish Goyal",
     "software engineer",
+    "systems builder",
     "backend engineer",
     "full stack developer",
     "applied AI",
     "computer vision",
-    "VIT Bhopal",
     "portfolio",
   ],
 } as const;

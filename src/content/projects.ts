@@ -41,7 +41,7 @@ export function projectHref(slug: string): `/work/${string}` {
 export function statusLabel(project: Project): string {
   return project.status === "merged-contribution"
     ? "Merged contribution"
-    : "Prototype";
+    : "Independent build";
 }
 
 export const projectSlugs = allProjects.map((project) => project.slug);

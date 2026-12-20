@@ -57,11 +57,8 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  jobTitle: "Computer Science & Engineering undergraduate",
-  affiliation: {
-    "@type": "CollegeOrUniversity",
-    name: profile.university,
-  },
+  jobTitle: profile.role,
+  email: `mailto:${profile.email}`,
   url: site.url,
   sameAs: [profile.links.github, profile.links.linkedin, profile.links.leetcode],
   knowsAbout: [

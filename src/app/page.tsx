@@ -25,9 +25,7 @@ export default function HomePage() {
         <div className="container-page relative grid gap-10 pb-14 pt-10 md:pt-14 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:gap-8 lg:pb-20 lg:pt-16">
           <div className="relative z-10">
             <Reveal delay={0.05}>
-              <Eyebrow index="Portfolio / 2026">
-                {profile.name} · {profile.university}
-              </Eyebrow>
+              <Eyebrow>{profile.name} · Software Engineer · Systems Builder</Eyebrow>
             </Reveal>
 
             <LineHeading
@@ -70,18 +68,20 @@ export default function HomePage() {
                 <div>
                   <dt className="label">Focus</dt>
                   <dd className="mt-1 text-sm text-ink">
-                    Full-stack & backend
+                    Full-stack &amp; backend
                   </dd>
                 </div>
                 <div>
-                  <dt className="label">Based in</dt>
-                  <dd className="mt-1 text-sm text-ink">Bhopal, India</dd>
+                  <dt className="label">Building</dt>
+                  <dd className="mt-1 text-sm text-ink">
+                    Applied AI &amp; systems tooling
+                  </dd>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
                   <dt className="label">Status</dt>
                   <dd className="mt-1 flex items-center gap-2 text-sm text-ink">
                     <span className="status-dot" aria-hidden="true" />
-                    B.Tech CSE · Class of 2028
+                    Open to opportunities
                   </dd>
                 </div>
               </dl>
@@ -90,27 +90,7 @@ export default function HomePage() {
 
           <div className="relative">
             <HeroParallax className="relative mx-auto w-full max-w-[42rem] lg:max-w-none">
-              <div className="relative">
-                <SignalLensStage />
-
-                <div
-                  className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-1 pb-1"
-                  aria-hidden="true"
-                >
-                  <div className="panel-flat max-w-[15rem] px-3 py-2.5 backdrop-blur-sm">
-                    <p className="label">Instrument</p>
-                    <p className="mt-1 text-xs leading-relaxed text-ink-2">
-                      A decorative lens object. The static SVG renders first;
-                      WebGL is a progressive enhancement.
-                    </p>
-                  </div>
-                  <p className="label hidden text-right sm:block">
-                    {profile.cohort}
-                    <br />
-                    <span className="text-ink-2">CGPA {profile.cgpa}</span>
-                  </p>
-                </div>
-              </div>
+              <SignalLensStage />
             </HeroParallax>
           </div>
         </div>
@@ -124,7 +104,7 @@ export default function HomePage() {
             Scroll to selected work
           </a>
           <p className="label hidden sm:block">
-            Signal Graphite · 23.2599° N / 77.4126° E
+            Onyx Red · Systems in Motion
           </p>
         </div>
       </section>
@@ -145,7 +125,7 @@ export default function HomePage() {
                   contributions.
                 </>
               }
-              description="Five projects that best show how I think about systems: a form platform, a payments backend, an orchestrator, a backend migration and a computer-vision pipeline. Every entry is source-backed."
+              description="Five projects that best show how I think about systems: a form platform, a payments backend, an orchestrator, a backend migration and a computer-vision pipeline."
               action={
                 <MagneticLink href="/work" className="btn btn-ghost">
                   All {totalProjectCount} projects
@@ -168,14 +148,6 @@ export default function HomePage() {
                   />
                 ))}
             </ul>
-          </Reveal>
-
-          <Reveal delay={0.05}>
-            <p className="mt-6 max-w-[70ch] text-xs leading-relaxed text-muted">
-              “Prototype” marks an independent, source-backed build with no
-              claimed production usage. “Merged contribution” marks a reviewed
-              upstream pull request inside a project I do not own.
-            </p>
           </Reveal>
         </div>
       </section>
@@ -210,7 +182,7 @@ export default function HomePage() {
               index="03"
               eyebrow="How I build"
               title="Four habits that show up in every project."
-              description="Not a manifesto — just the working pattern behind the case studies on this site."
+              description="The working pattern behind the case studies on this site."
             />
           </Reveal>
 
@@ -218,7 +190,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Evidence strip --------------------------------------------------- */}
+      {/* Numbers strip ----------------------------------------------------- */}
       <section className="section-tight border-t border-line">
         <Reveal>
           <EvidenceTally />
@@ -242,7 +214,7 @@ export default function HomePage() {
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </MagneticLink>
               <MagneticLink href="/resume" className="btn btn-ghost">
-                Public résumé
+                Résumé
                 <ArrowRight className="size-4" aria-hidden="true" />
               </MagneticLink>
               <Link

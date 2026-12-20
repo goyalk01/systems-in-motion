@@ -40,7 +40,7 @@ export default function LabPage() {
               Three small interactive studies that reflect how the rest of the
               site is built: pointer-responsive but keyboard-complete,
               deterministic where it matters, and quiet when the visitor prefers
-              reduced motion. Nothing here fakes a product feature.
+              reduced motion.
             </p>
           </Reveal>
         </div>
