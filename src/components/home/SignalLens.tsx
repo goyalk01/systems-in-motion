@@ -1,5 +1,8 @@
 import { cx } from "@/lib/utils";
 
+/** Round to 3 decimals so SSR and the browser serialize identical SVG coordinates. */
+const r3 = (value: number) => Math.round(value * 1000) / 1000;
+
 const ticks = Array.from({ length: 72 }, (_, index) => {
   const angle = (index * 360) / 72;
   const major = index % 6 === 0;
@@ -8,10 +11,10 @@ const ticks = Array.from({ length: 72 }, (_, index) => {
   const rad = (angle * Math.PI) / 180;
   return {
     key: index,
-    x1: 360 + Math.cos(rad) * inner,
-    y1: 360 + Math.sin(rad) * inner,
-    x2: 360 + Math.cos(rad) * outer,
-    y2: 360 + Math.sin(rad) * outer,
+    x1: r3(360 + Math.cos(rad) * inner),
+    y1: r3(360 + Math.sin(rad) * inner),
+    x2: r3(360 + Math.cos(rad) * outer),
+    y2: r3(360 + Math.sin(rad) * outer),
     major,
   };
 });

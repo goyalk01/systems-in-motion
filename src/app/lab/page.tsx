@@ -30,9 +30,9 @@ export default function LabPage() {
             className="route-title mt-6 max-w-[16ch] text-ink"
             lines={[
               "Small demos,",
-              <>
+              <span key="line-2">
                 real mechanics<span className="text-signal">.</span>
-              </>,
+              </span>,
             ]}
           />
           <Reveal delay={0.35}>

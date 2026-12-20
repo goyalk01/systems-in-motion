@@ -1,5 +1,9 @@
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
+
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "http://localhost:3000";
+  configuredSiteUrl && /^https?:\/\/[^/\s]+/.test(configuredSiteUrl)
+    ? configuredSiteUrl
+    : "http://localhost:3000";
 
 export const site = {
   name: "Krish Goyal",

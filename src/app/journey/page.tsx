@@ -56,9 +56,9 @@ export default function JourneyPage() {
             className="route-title mt-6 max-w-[16ch] text-ink"
             lines={[
               "A record in progress,",
-              <>
+              <span key="line-2">
                 labelled honestly<span className="text-signal">.</span>
-              </>,
+              </span>,
             ]}
           />
           <Reveal delay={0.35}>
