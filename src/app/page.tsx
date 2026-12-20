@@ -1,67 +1,17 @@
 import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Boxes,
-  Cpu,
-  Layers,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/profile";
 import { flagshipProjects, totalProjectCount } from "@/content/projects";
 import { SignalLensStage } from "@/components/home/SignalLensStage";
 import { HeroParallax } from "@/components/home/HeroParallax";
 import { DisciplineMarquee } from "@/components/home/DisciplineMarquee";
+import { CapabilitySpectrum } from "@/components/home/CapabilitySpectrum";
+import { ProcessTrack } from "@/components/home/ProcessTrack";
+import { EvidenceTally } from "@/components/home/EvidenceTally";
 import { ProjectRow } from "@/components/work/ProjectRow";
 import { MagneticLink } from "@/components/motion/MagneticLink";
 import { LineHeading, Reveal } from "@/components/motion/Reveal";
 import { Eyebrow, SectionHeader } from "@/components/ui/primitives";
-
-const spectrum = [
-  {
-    icon: Layers,
-    title: "Product surfaces",
-    body: "Interfaces that stay fast, legible and keyboard-accessible — driven by configuration and real state, not static mockups.",
-    items: ["Next.js / React", "TypeScript", "Tailwind CSS", "Accessible interaction"],
-  },
-  {
-    icon: Boxes,
-    title: "Backend & data",
-    body: "Services and schemas that hold their rules at the boundary: verification, idempotency, transactions and bounded work.",
-    items: ["Spring Boot · FastAPI", "PostgreSQL · Prisma", "WebSockets · SQLite", "Transactional design"],
-  },
-  {
-    icon: Sparkles,
-    title: "Applied AI & security",
-    body: "ML and defensive tooling where the pipeline is inspectable: tiled inference, deterministic orchestration, event normalization.",
-    items: ["PyTorch · scikit-learn", "Bounded orchestration", "Event correlation", "Evaluation-first tests"],
-  },
-];
-
-const process = [
-  {
-    index: "01",
-    title: "Name the real constraint",
-    body: "Before choosing a stack I write down what must stay true: security boundaries, data consistency, latency or what a client already depends on. The constraint chooses the architecture more often than the reverse.",
-  },
-  {
-    index: "02",
-    title: "Put rules at the boundary",
-    body: "Visibility, signatures, payment state, permissions and bid rules belong where every caller meets them. The interface can be pleasant without being the authority.",
-  },
-  {
-    index: "03",
-    title: "Make execution observable",
-    body: "Progress events, structured errors and explicit outcomes. When a cascade or a migration goes wrong, the system should say which step failed and where it stopped.",
-  },
-  {
-    index: "04",
-    title: "Leave honest evidence",
-    body: "Prototype means prototype. Merged contribution means merged contribution. Tests, merged pull requests and source links stand in for invented metrics and fake testimonials.",
-  },
-];
 
 export default function HomePage() {
   return (
@@ -248,35 +198,7 @@ export default function HomePage() {
             />
           </Reveal>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {spectrum.map((item, index) => (
-              <Reveal
-                key={item.title}
-                delay={0.08 * index}
-                className="panel tick-corners group flex flex-col p-6"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="flex size-10 items-center justify-center rounded-xl border border-line bg-canvas-alt text-signal">
-                    <item.icon className="size-4" aria-hidden="true" />
-                  </span>
-                  <span className="label">0{index + 1}</span>
-                </div>
-                <h3 className="mt-6 font-display text-xl font-medium tracking-tight text-ink">
-                  {item.title}
-                </h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
-                  {item.body}
-                </p>
-                <ul className="mt-6 flex flex-wrap gap-1.5">
-                  {item.items.map((tag) => (
-                    <li key={tag} className="chip">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
+          <CapabilitySpectrum />
         </div>
       </section>
 
@@ -292,102 +214,15 @@ export default function HomePage() {
             />
           </Reveal>
 
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-2">
-            {process.map((step, index) => (
-              <Reveal
-                key={step.index}
-                as="li"
-                delay={0.05 * index}
-                className="group bg-canvas-alt/80 p-7 transition-colors hover:bg-surface md:p-9"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs tracking-[0.18em] text-signal">
-                    {step.index}
-                  </span>
-                  <span
-                    className="h-px w-10 bg-line-strong transition-all duration-500 group-hover:w-16 group-hover:bg-signal"
-                    aria-hidden="true"
-                  />
-                </div>
-                <h3 className="mt-5 font-display text-2xl font-medium tracking-tight text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-muted">
-                  {step.body}
-                </p>
-              </Reveal>
-            ))}
-          </ol>
+          <ProcessTrack />
         </div>
       </section>
 
       {/* Evidence strip --------------------------------------------------- */}
       <section className="section-tight border-t border-line">
-        <div className="container-page">
-          <Reveal className="panel relative overflow-hidden p-7 md:p-10">
-            <div
-              className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-signal/10 blur-3xl"
-              aria-hidden="true"
-            />
-            <div className="relative grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-              <div>
-                <Eyebrow index="04">Evidence, not adjectives</Eyebrow>
-                <h2 className="section-title mt-5">
-                  Numbers you can
-                  <br />
-                  check at the source.
-                </h2>
-                <p className="prose-editorial mt-4 text-base">
-                  Every figure below resolves to a public repository, a merged
-                  pull request or the academic record I maintain. Nothing here
-                  is a usage metric.
-                </p>
-                <MagneticLink
-                  href="/open-source"
-                  className="link-underline mt-6 text-sm font-medium text-signal"
-                >
-                  Inspect the merged record
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </MagneticLink>
-              </div>
-
-              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
-                {[
-                  {
-                    value: profile.upstreamMergedPrs,
-                    label: "Merged upstream pull requests",
-                    icon: ShieldCheck,
-                  },
-                  {
-                    value: totalProjectCount,
-                    label: "Documented builds in the archive",
-                    icon: Boxes,
-                  },
-                  {
-                    value: profile.cgpa,
-                    label: `CGPA · ${profile.cgpaAsOf}`,
-                    icon: Sparkles,
-                  },
-                  {
-                    value: "2028",
-                    label: "Expected graduation · B.Tech CSE",
-                    icon: Cpu,
-                  },
-                ].map((stat) => (
-                  <div key={stat.label} className="bg-canvas-alt p-5 md:p-6">
-                    <dt className="label flex items-center gap-2">
-                      <stat.icon className="size-3.5" aria-hidden="true" />
-                      {stat.label}
-                    </dt>
-                    <dd className="mt-3 font-display text-3xl font-medium tracking-tight text-ink md:text-4xl">
-                      {stat.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </Reveal>
-        </div>
+        <Reveal>
+          <EvidenceTally />
+        </Reveal>
       </section>
 
       {/* Closing ---------------------------------------------------------- */}

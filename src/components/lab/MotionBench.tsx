@@ -8,21 +8,21 @@ import { useReducedMotion } from "@/components/motion/useReducedMotion";
 const tracks = [
   {
     name: "Signal",
-    color: "#75F5CF",
+    color: "var(--color-signal)",
     duration: "700ms",
     ease: "cubic-bezier(0.22, 1, 0.36, 1)",
     label: "power3.out · 700ms · settle fast",
   },
   {
     name: "Aurora",
-    color: "#9E9CFF",
+    color: "var(--color-aurora)",
     duration: "1200ms",
     ease: "cubic-bezier(0.45, 0, 0.55, 1)",
     label: "power2.inOut · 1200ms · symmetric",
   },
   {
     name: "Spectral",
-    color: "#5FB6F5",
+    color: "var(--color-spectral)",
     duration: "1000ms",
     ease: "cubic-bezier(0.34, 1.56, 0.64, 1)",
     label: "back.out(1.4) · 1000ms · overshoot",

@@ -14,18 +14,16 @@ import {
 import { ProjectCard } from "./ProjectCard";
 import { cx } from "@/lib/utils";
 
-export function WorkExplorer({
-  curated,
-  all,
-}: {
-  curated: Project[];
-  all: Project[];
-}) {
+/**
+ * Work explorer. Every project (flagship and archive) is in the pool from the
+ * first paint, so all 14 are always shown unless the visitor narrows them with
+ * a category or a search query. Filters still sync to the URL as before.
+ */
+export function WorkExplorer({ all }: { all: Project[] }) {
   const [state, setState] = useState<WorkFilterState>({
     category: ALL_CATEGORY,
     query: "",
   });
-  const [showAll, setShowAll] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -51,9 +49,15 @@ export function WorkExplorer({
     window.history.replaceState(null, "", next);
   }, [state, hydrated]);
 
-  const pool = showAll ? all : curated;
-  const counts = useMemo(() => categoryCounts(pool), [pool]);
-  const results = useMemo(() => filterProjects(pool, state), [pool, state]);
+  const counts = useMemo(() => categoryCounts(all), [all]);
+  const results = useMemo(() => filterProjects(all, state), [all, state]);
+  const flagshipCount = useMemo(
+    () => all.filter((project) => project.featured).length,
+    [all],
+  );
+  const ratio = all.length > 0 ? results.length / all.length : 0;
+  const activeCategory = CATEGORIES.find((c) => c.id === state.category);
+  const filtered = state.category !== ALL_CATEGORY || state.query.length > 0;
 
   const update = (patch: Partial<WorkFilterState>) =>
     setState((current) => ({ ...current, ...patch }));
@@ -62,9 +66,9 @@ export function WorkExplorer({
 
   return (
     <div>
-      {/* Controls ------------------------------------------------------- */}
-      <div className="panel p-4 md:p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      {/* Controls --------------------------------------------------------- */}
+      <div className="panel overflow-hidden">
+        <div className="flex flex-col gap-4 p-4 md:p-5 lg:flex-row lg:items-center lg:justify-between">
           <label className="relative flex-1">
             <span className="sr-only">Search projects</span>
             <Search
@@ -90,24 +94,26 @@ export function WorkExplorer({
             ) : null}
           </label>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setShowAll((value) => !value)}
-              aria-pressed={showAll}
-              className={cx(
-                "btn !min-h-10 !px-3.5 !text-[0.8125rem]",
-                showAll ? "btn-primary" : "btn-ghost",
-              )}
-            >
-              {showAll
-                ? `Showing all ${all.length} — hide archive`
-                : `Show archive (${all.length - curated.length} more)`}
-            </button>
-          </div>
+          <p className="label flex flex-wrap items-center gap-x-3 gap-y-1 lg:justify-end">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-1.5 rounded-full bg-signal" aria-hidden="true" />
+              {flagshipCount} flagship
+            </span>
+            <span className="text-line-strong" aria-hidden="true">
+              /
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-1.5 rounded-full bg-muted" aria-hidden="true" />
+              {all.length - flagshipCount} archive
+            </span>
+            <span className="text-line-strong" aria-hidden="true">
+              /
+            </span>
+            <span>all {all.length} shown</span>
+          </p>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Filter projects by category">
+        <div className="flex flex-wrap gap-1.5 px-4 pb-4 md:px-5 md:pb-5" role="group" aria-label="Filter projects by category">
           <button
             type="button"
             onClick={() => update({ category: ALL_CATEGORY })}
@@ -147,19 +153,30 @@ export function WorkExplorer({
             },
           )}
         </div>
+
+        <div
+          className="h-[3px] w-full bg-line/60"
+          role="presentation"
+          aria-hidden="true"
+        >
+          <span
+            className="block h-full bg-gradient-to-r from-signal via-spectral to-aurora transition-[width] duration-500 ease-[var(--ease-soft)]"
+            style={{ width: `${Math.max(ratio * 100, results.length ? 6 : 0)}%` }}
+          />
+        </div>
       </div>
 
-      {/* Result summary ------------------------------------------------ */}
+      {/* Result summary --------------------------------------------------- */}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <p className="label" aria-live="polite">
-          {results.length} of {pool.length}{" "}
-          {pool.length === 1 ? "project" : "projects"}
-          {state.category !== ALL_CATEGORY
-            ? ` · ${CATEGORIES.find((c) => c.id === state.category)?.label}`
+          {results.length} of {all.length}{" "}
+          {all.length === 1 ? "project" : "projects"}
+          {state.category !== ALL_CATEGORY && activeCategory
+            ? ` · ${activeCategory.label}`
             : ""}
           {state.query ? ` · “${state.query.trim()}”` : ""}
         </p>
-        {state.category !== ALL_CATEGORY || state.query ? (
+        {filtered ? (
           <button
             type="button"
             onClick={clear}
@@ -170,11 +187,18 @@ export function WorkExplorer({
         ) : null}
       </div>
 
-      {/* Grid ---------------------------------------------------------- */}
+      {/* Grid ------------------------------------------------------------- */}
       {results.length > 0 ? (
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {results.map((project) => (
-            <li key={project.slug} className="h-full">
+        <ul
+          key={results.map((project) => project.slug).join("|")}
+          className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+        >
+          {results.map((project, index) => (
+            <li
+              key={project.slug}
+              className="card-in h-full"
+              style={{ animationDelay: `${Math.min(index * 42, 420)}ms` }}
+            >
               <ProjectCard project={project} />
             </li>
           ))}
@@ -186,23 +210,13 @@ export function WorkExplorer({
             Nothing in the archive fits that filter.
           </h3>
           <p className="mx-auto mt-3 max-w-[48ch] text-sm text-muted">
-            {!showAll
-              ? "Try, or include the archive projects to widen the search."
-              : "Try a broader term, or reset the category."}
+            All {all.length} projects are always included in the index — try a
+            broader term or reset the category.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button type="button" onClick={clear} className="btn btn-primary">
               Reset filters
             </button>
-            {!showAll ? (
-              <button
-                type="button"
-                onClick={() => setShowAll(true)}
-                className="btn btn-ghost"
-              >
-                Include archive projects
-              </button>
-            ) : null}
           </div>
         </div>
       )}

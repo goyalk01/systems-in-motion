@@ -87,7 +87,7 @@ export function DependencyGraph({ data }: { data: DependencyGraphInteraction }) 
                     y1={a.y * 100}
                     x2={b.x * 100}
                     y2={b.y * 100}
-                    stroke={active ? "#75F5CF" : "#536173"}
+                    stroke={active ? "var(--color-signal)" : "var(--color-line-strong)"}
                     strokeOpacity={active ? 0.75 : blocked ? 0.14 : 0.38}
                     strokeWidth={active ? 1.6 : 1}
                     strokeDasharray={active ? undefined : "3 5"}

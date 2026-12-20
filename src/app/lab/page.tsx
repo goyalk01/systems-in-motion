@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Keyboard, Pause, Pointer, Timer } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/primitives";
 import { LineHeading, Reveal } from "@/components/motion/Reveal";
 import { SignalField } from "@/components/lab/SignalField";
 import { CascadePlayground } from "@/components/lab/CascadePlayground";
 import { MotionBench } from "@/components/lab/MotionBench";
+import { PrinciplesStrip } from "@/components/lab/PrinciplesStrip";
 
 export const metadata: Metadata = {
   title: "Lab",
@@ -13,29 +14,6 @@ export const metadata: Metadata = {
     "Small interactive demos from Krish Goyal’s Lab: a pointer-reactive signal field, a bounded graph cascade, and a motion easing bench — each with keyboard and reduced-motion paths.",
   alternates: { canonical: "/lab" },
 };
-
-const principles = [
-  {
-    icon: Pointer,
-    title: "Direct manipulation",
-    body: "If something looks interactive, dragging or pointing should affect it immediately — no hidden gesture required.",
-  },
-  {
-    icon: Keyboard,
-    title: "Keyboard parity",
-    body: "Every slider and graph node is a real control with a focus ring, a label and arrow-key support.",
-  },
-  {
-    icon: Pause,
-    title: "Motion is optional",
-    body: "Automatic motion can be paused, and the global reduced-motion path stops it without hiding content.",
-  },
-  {
-    icon: Timer,
-    title: "Short and meaningful",
-    body: "These demos explain a rule — traversal bounds, spotlight tracking or easing character — rather than decorate a page.",
-  },
-];
 
 export default function LabPage() {
   return (
@@ -70,19 +48,9 @@ export default function LabPage() {
 
       <div className="container-page">
         {/* Principles ---------------------------------------------------- */}
-        <section className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line py-0 md:grid-cols-4">
-          {principles.map((item) => (
-            <div key={item.title} className="bg-canvas-alt/80 p-5 md:p-6">
-              <item.icon className="size-4 text-signal" aria-hidden="true" />
-              <h2 className="mt-4 font-display text-lg font-medium tracking-tight text-ink">
-                {item.title}
-              </h2>
-              <p className="mt-2 text-xs leading-relaxed text-muted">
-                {item.body}
-              </p>
-            </div>
-          ))}
-        </section>
+        <Reveal>
+          <PrinciplesStrip />
+        </Reveal>
 
         {/* Demo 01 ------------------------------------------------------- */}
         <section className="mt-14 border-t border-line pt-10" aria-labelledby="lab-field-title">

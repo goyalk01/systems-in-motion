@@ -9,6 +9,8 @@ import {
 import { Eyebrow } from "@/components/ui/primitives";
 import { LineHeading, Reveal } from "@/components/motion/Reveal";
 import { MagneticLink } from "@/components/motion/MagneticLink";
+import { EvidenceLedger } from "@/components/journey/EvidenceLedger";
+import { JourneyRail } from "@/components/journey/JourneyRail";
 import { cx } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -68,28 +70,8 @@ export default function JourneyPage() {
             </p>
           </Reveal>
 
-          <Reveal delay={0.45} className="mt-8 flex flex-wrap gap-2">
-            {(
-              [
-                ["verified", "Verified in repository"],
-                ["reported", "Résumé-reported"],
-                ["pending", "Verification pending"],
-              ] as const
-            ).map(([level, label]) => {
-              const Icon = evidenceStyle[level].icon;
-              return (
-                <span
-                  key={level}
-                  className={cx(
-                    "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em]",
-                    evidenceStyle[level].badge,
-                  )}
-                >
-                  <Icon className="size-3.5" aria-hidden="true" />
-                  {label}
-                </span>
-              );
-            })}
+          <Reveal delay={0.45}>
+            <EvidenceLedger />
           </Reveal>
         </div>
       </header>
@@ -147,24 +129,27 @@ export default function JourneyPage() {
             </div>
           </aside>
 
-          <ol className="relative space-y-4 border-l border-line pl-6 md:pl-8">
-            {journey.map((item, index) => {
-              const style = evidenceStyle[item.evidence];
-              const Icon = style.icon;
-              return (
-                <Reveal
-                  key={item.id}
-                  as="li"
-                  delay={Math.min(index * 0.04, 0.2)}
-                  className="relative"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={cx(
-                      "absolute -left-[calc(1.5rem+5px)] top-7 size-2.5 rounded-full ring-4 ring-canvas md:-left-[calc(2rem+5px)]",
-                      style.dot,
-                    )}
-                  />
+          <div>
+            <Reveal>
+              <JourneyRail>
+                {journey.map((item, index) => {
+                  const style = evidenceStyle[item.evidence];
+                  const Icon = style.icon;
+                  return (
+                    <Reveal
+                      key={item.id}
+                      as="li"
+                      delay={Math.min(index * 0.04, 0.2)}
+                      className="relative"
+                    >
+                      <span
+                        aria-hidden="true"
+                        data-journey-node
+                        className={cx(
+                          "journey-node absolute -left-[calc(1.5rem+5px)] top-7 size-2.5 rounded-full ring-4 ring-canvas md:-left-[calc(2rem+5px)]",
+                          style.dot,
+                        )}
+                      />
                   <article className="panel p-6 md:p-7">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                       <span className="label text-ink-2">{item.period}</span>
@@ -224,7 +209,9 @@ export default function JourneyPage() {
                 </Reveal>
               );
             })}
-          </ol>
+              </JourneyRail>
+            </Reveal>
+          </div>
         </div>
       </div>
     </div>

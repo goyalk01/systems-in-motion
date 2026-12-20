@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local verification artifacts
+.playwright-mcp/
+*.log
+server.log
+build.log

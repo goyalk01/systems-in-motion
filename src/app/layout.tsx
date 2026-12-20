@@ -12,6 +12,7 @@ import { RouteScan } from "@/components/shell/RouteScan";
 import { ScrollProgress } from "@/components/shell/ScrollProgress";
 import { buildSearchIndex } from "@/lib/search";
 import { SkipLink } from "@/components/shell/SkipLink";
+import { palette } from "@/lib/palette";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07090d",
+  themeColor: palette.canvas,
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,

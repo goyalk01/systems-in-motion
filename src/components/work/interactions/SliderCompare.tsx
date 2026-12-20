@@ -17,20 +17,20 @@ function Scene({ mode }: { mode: "source" | "stitch" }) {
     <svg viewBox="0 0 720 420" className="h-full w-full" aria-hidden="true">
       <defs>
         <linearGradient id={`scene-bg-${mode}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#0B1017" />
-          <stop offset="100%" stopColor="#111B22" />
+          <stop offset="0%" stopColor="var(--color-canvas-alt)" />
+          <stop offset="100%" stopColor="var(--color-surface)" />
         </linearGradient>
         <linearGradient id={`roof-${mode}`} x1="0" y1="0" x2="1" y2="1">
           {stitch ? (
             <>
-              <stop offset="0%" stopColor="#75F5CF" stopOpacity="0.62" />
-              <stop offset="55%" stopColor="#5FB6F5" stopOpacity="0.42" />
-              <stop offset="100%" stopColor="#9E9CFF" stopOpacity="0.5" />
+              <stop offset="0%" stopColor="var(--color-signal)" stopOpacity="0.62" />
+              <stop offset="55%" stopColor="var(--color-spectral)" stopOpacity="0.42" />
+              <stop offset="100%" stopColor="var(--color-aurora)" stopOpacity="0.5" />
             </>
           ) : (
             <>
-              <stop offset="0%" stopColor="#26333E" />
-              <stop offset="100%" stopColor="#18222C" />
+              <stop offset="0%" stopColor="var(--color-surface)" />
+              <stop offset="100%" stopColor="var(--color-elevated)" />
             </>
           )}
         </linearGradient>
@@ -44,21 +44,21 @@ function Scene({ mode }: { mode: "source" | "stitch" }) {
           patternUnits="userSpaceOnUse"
           patternTransform="rotate(35)"
         >
-          <line x1="0" y1="0" x2="0" y2="12" stroke="#F2F5F8" strokeOpacity="0.06" />
+          <line x1="0" y1="0" x2="0" y2="12" stroke="var(--color-ink)" strokeOpacity="0.06" />
         </pattern>
       </defs>
 
       <rect width="720" height="420" fill={`url(#scene-bg-${mode})`} />
 
       {/* ground streets */}
-      <g stroke="#B4BECF" strokeOpacity="0.08" fill="none">
+      <g stroke="var(--color-ink-2)" strokeOpacity="0.08" fill="none">
         <path d="M0 238 H720 M396 0 V420 M0 60 H720" />
       </g>
 
       {stitch ? (
         <g filter={`url(#soft-${mode})`} opacity="0.55">
           {roofs.map((d) => (
-            <path key={d} d={d} fill="#75F5CF" />
+            <path key={d} d={d} fill="var(--color-signal)" />
           ))}
         </g>
       ) : null}
@@ -69,7 +69,7 @@ function Scene({ mode }: { mode: "source" | "stitch" }) {
             key={d}
             d={d}
             fill={`url(#roof-${mode})`}
-            stroke={stitch ? "#B9FFEC" : "#536173"}
+            stroke={stitch ? "var(--color-signal-edge)" : "var(--color-line-strong)"}
             strokeOpacity={stitch ? 0.7 : 0.75}
             strokeWidth="1.2"
           />
@@ -80,7 +80,7 @@ function Scene({ mode }: { mode: "source" | "stitch" }) {
       </g>
 
       {/* roof detail: water tanks / vents */}
-      <g fill={stitch ? "#EAFFF8" : "#0B1017"} opacity={stitch ? 0.55 : 0.7}>
+      <g fill={stitch ? "var(--color-ink)" : "var(--color-canvas-alt)"} opacity={stitch ? 0.55 : 0.7}>
         <rect x="180" y="130" width="30" height="22" rx="2" />
         <rect x="560" y="152" width="26" height="20" rx="2" />
         <rect x="336" y="310" width="34" height="26" rx="2" />
@@ -89,28 +89,28 @@ function Scene({ mode }: { mode: "source" | "stitch" }) {
       {stitch ? (
         <>
           {/* weighted gaussian contour rings over the centre roof */}
-          <g fill="none" stroke="#EAFFF8" strokeOpacity="0.3">
+          <g fill="none" stroke="var(--color-ink)" strokeOpacity="0.3">
             <ellipse cx="350" cy="322" rx="92" ry="34" />
             <ellipse cx="350" cy="322" rx="64" ry="23" strokeOpacity="0.42" />
             <ellipse cx="350" cy="322" rx="36" ry="13" strokeOpacity="0.55" />
           </g>
-          <circle cx="350" cy="322" r="4" fill="#EAFFF8" />
+          <circle cx="350" cy="322" r="4" fill="var(--color-ink)" />
           {/* weight curve */}
           <g transform="translate(540 356)">
             <path
               d="M0 34 C14 34 16 4 32 4 C48 4 50 34 64 34"
               fill="none"
-              stroke="#75F5CF"
+              stroke="var(--color-signal)"
               strokeWidth="1.6"
             />
-            <line x1="0" y1="34" x2="64" y2="34" stroke="#75F5CF" strokeOpacity="0.3" />
-            <text x="4" y="-6" fill="#75F5CF" fontSize="8" fontFamily="monospace" letterSpacing="1.4">
+            <line x1="0" y1="34" x2="64" y2="34" stroke="var(--color-signal)" strokeOpacity="0.3" />
+            <text x="4" y="-6" fill="var(--color-signal)" fontSize="8" fontFamily="monospace" letterSpacing="1.4">
               w(x)
             </text>
           </g>
         </>
       ) : (
-        <g stroke="#8F9BAD" strokeOpacity="0.55" strokeDasharray="4 6" strokeWidth="1">
+        <g stroke="var(--color-muted)" strokeOpacity="0.55" strokeDasharray="4 6" strokeWidth="1">
           {[120, 240, 360, 480, 600].map((x) => (
             <line key={x} x1={x} y1="0" x2={x} y2="420" />
           ))}

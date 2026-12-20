@@ -22,7 +22,7 @@ export function LedgerSteps({ data }: { data: LedgerInteraction }) {
               className={cx(
                 "inline-flex min-h-9 items-center gap-2 rounded-full border px-3 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors",
                 index === step
-                  ? "border-warm bg-warm text-[#2a1c08]"
+                  ? "border-warm bg-warm text-[var(--color-warm-ink)]"
                   : index < step
                     ? "border-warm/40 text-warm"
                     : "border-line text-muted hover:border-line-strong hover:text-ink",
