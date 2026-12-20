@@ -42,13 +42,13 @@ The portfolio brings together **14 case studies**, **8 merged upstream pull requ
 | `/open-source` | Trace merged upstream contributions through repository diagrams. Work in owned repositories has its own count. |
 | `/lab` | Explore the signal field, bounded cascade, and motion bench. |
 | `/about` and `/journey` | Get to know my toolkit, working approach, and milestones. |
-| `/resume` and `/contact` | Print or download my résumé, send a message, or connect directly. |
+| `/resume` and `/contact` | Print or download my résumé, compose an email draft, or connect directly. |
 
 Press <kbd>/</kbd> or <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd> to open the keyboard command palette.
 
 ## How the site is built
 
-- **Rendering.** Next.js 16.5 App Router, React 19, strict TypeScript, and Tailwind CSS v4. Content pages are prerendered, and the contact endpoint runs on the server.
+- **Rendering.** Next.js 16.5 App Router, React 19, strict TypeScript, and Tailwind CSS v4. Every page is prerendered; there is no server endpoint.
 - **Motion.** GSAP and ScrollTrigger share a ticker with Lenis. Touch devices and visitors who prefer reduced motion get native scrolling.
 - **Signal Lens.** The hero starts with an SVG. The React Three Fiber scene loads after idle when the hero is visible, WebGL is available, and the device and motion preferences allow it.
 - **Onyx Red.** Near-black surfaces, crimson lines, and rose highlights carry through the interface and diagrams. Typography uses self-hosted Space Grotesk, Inter, and JetBrains Mono.
@@ -62,7 +62,7 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). You can browse the portfolio and download the résumé without an API key.
+Open [http://localhost:3000](http://localhost:3000). You can browse the portfolio, download the résumé and compose a contact email without an API key.
 
 | Command | Purpose |
 | :--- | :--- |
@@ -74,20 +74,17 @@ Open [http://localhost:3000](http://localhost:3000). You can browse the portfoli
 
 ## Configure and deploy
 
-Copy [`.env.example`](.env.example) to `.env.local` when configuring a public URL or email delivery. Use the same settings on your production host.
+Copy [`.env.example`](.env.example) to `.env.local` when configuring a public URL. Use the same setting on your production host.
 
 | Variable | When to set it |
 | :--- | :--- |
 | `NEXT_PUBLIC_SITE_URL` | Set the public origin before building so canonical URLs, the sitemap, and other site metadata point to your domain. The local fallback is `http://localhost:3000`. |
-| `RESEND_API_KEY` | Set this server-side to enable contact delivery. |
-| `CONTACT_FROM_EMAIL` | Set a sender on a domain verified in Resend for production delivery. |
-| `CONTACT_TO_EMAIL` | Optionally override the inbox. It defaults to the public address in the profile. |
 
-`POST /api/contact` validates submissions server-side and uses the visitor's address as the reply-to. It uses a honeypot, a minimum fill time, and a best-effort rate limit per warm instance. When delivery is unavailable, visitors can open a prefilled email draft or copy their message.
+The contact form is **mailto-only**. It validates the fields in the browser, then opens the visitor's email app with a prefilled draft to the public address. No message is sent by the site, no email credentials are needed, and the direct address plus a copy-draft fallback remain available when a device has no mail handler.
 
 **Vercel.** Import the repo with this Next.js app as the project root, set the environment variables, and deploy. [`vercel.json`](vercel.json) pins the Bun install and build commands.
 
-**Docker.** Build the included image and serve on port 3000. Supply `.env.local` at runtime if you want email delivery.
+**Docker.** Build the included image and serve on port 3000.
 
 ```bash
 docker build -t systems-in-motion .
@@ -103,7 +100,7 @@ Pass `--build-arg NEXT_PUBLIC_SITE_URL=https://your-domain.example` when buildin
 | Path | What lives there |
 | :--- | :--- |
 | [`src/content/`](src/content) | Profile, case studies, contributions, and journey milestones. |
-| [`src/app/`](src/app) | Routes, site metadata, global styles, and the contact endpoint. |
+| [`src/app/`](src/app) | Routes, site metadata, and global styles. |
 | [`src/components/`](src/components) | The site shell, motion primitives, diagrams, and interactive demos. |
 | [`src/lib/palette.ts`](src/lib/palette.ts) | Three.js colors mirrored from the Onyx Red CSS tokens. |
 | [`scripts/generate-resume.ts`](scripts/generate-resume.ts) | The reproducible résumé PDF generator. |

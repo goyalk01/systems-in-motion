@@ -17,7 +17,7 @@ import { CopyEmail } from "@/components/contact/CopyEmail";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Krish Goyal — send a message through the contact form, email directly, or connect on LinkedIn, GitHub and LeetCode.",
+    "Get in touch with Krish Goyal — compose a prefilled email draft from the contact form, email directly, or connect on LinkedIn, GitHub and LeetCode.",
   alternates: { canonical: "/contact" },
 };
 
@@ -64,7 +64,8 @@ export default function ContactPage() {
           />
           <Reveal delay={0.35}>
             <p className="prose-editorial mt-8 text-lg">
-              {profile.positioning} Send a message through the form, or reach me
+              {profile.positioning} Compose a message through the form — it
+              opens your email app with a prefilled draft — or reach me
               directly by email or LinkedIn.
             </p>
           </Reveal>
@@ -78,7 +79,7 @@ export default function ContactPage() {
             <Reveal className="panel p-6 md:p-8">
               <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <div>
-                  <Eyebrow index="01">Send a message</Eyebrow>
+                  <Eyebrow index="01">Compose a message</Eyebrow>
                   <h2 className="mt-3 font-display text-2xl font-medium tracking-tight text-ink">
                     Tell me what you’re building.
                   </h2>
@@ -119,8 +120,9 @@ export default function ContactPage() {
                     </a>
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-muted">
-                    The quickest way to reach me. The form is delivered straight
-                    to this inbox.
+                    The quickest way to reach me. The form opens your own email
+                    app with a prefilled draft addressed to this inbox — nothing
+                    is sent from the site.
                   </p>
                 </div>
               </div>
@@ -204,9 +206,9 @@ export default function ContactPage() {
               <div className="mt-8 border-t border-line pt-5">
                 <p className="label">What happens next</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Your message lands in my inbox with your email address set as
-                  the reply-to, so I can answer directly. Nothing is stored on
-                  this site beyond the email itself.
+                  The form hands your message to your own email app, so it
+                  arrives from your address and my reply goes straight back to
+                  you. Nothing is sent or stored by this site.
                 </p>
               </div>
             </Reveal>
