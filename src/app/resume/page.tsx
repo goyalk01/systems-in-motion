@@ -83,9 +83,13 @@ const projectBlurbs: Record<string, string[]> = {
   ],
 };
 
+function scopeLine(scope: string) {
+  return `${scope.trim().replace(/\.+$/, "")}.`;
+}
+
 export default function ResumePage() {
   return (
-    <div className="pb-24">
+    <div className="resume-print-root pb-24">
       <ResumeRail />
       <header className="no-print relative overflow-hidden border-b border-line">
         <div
@@ -123,6 +127,7 @@ export default function ResumePage() {
               <a
                 href="/krish-goyal-resume.pdf"
                 download="Krish_Goyal_Resume.pdf"
+                type="application/pdf"
                 className="btn btn-primary"
               >
                 <Download className="size-4" aria-hidden="true" />
@@ -137,7 +142,7 @@ export default function ResumePage() {
         </div>
       </header>
 
-      <div className="container-page mt-10 print:mt-0">
+      <div className="resume-print-container container-page mt-10 print:mt-0">
         <article
           id="resume-article"
           className="print-sheet panel p-6 sm:p-8 md:p-12"
@@ -254,10 +259,7 @@ export default function ResumePage() {
                           #{item.pr}
                         </span>
                         <span>
-                          {item.scope}
-                          {item.pr === 1 && item.repo.includes("Smart-Transit")
-                            ? " (documentation)."
-                            : "."}
+                          {scopeLine(item.scope)}
                         </span>
                       </li>
                     ))}

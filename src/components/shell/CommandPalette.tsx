@@ -78,7 +78,7 @@ export function CommandPalette({
   return (
     <dialog
       ref={dialogRef}
-      className="palette"
+      className="palette no-print"
       aria-label="Search pages and projects"
       onClose={close}
       onClick={(event) => {

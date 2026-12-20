@@ -30,7 +30,7 @@ export function MobileNavigation({ onClose }: { onClose: () => void }) {
   return (
     <dialog
       ref={dialogRef}
-      className="nav-sheet"
+      className="nav-sheet no-print"
       aria-label="Site navigation"
       onClose={onClose}
       onClick={(event) => {

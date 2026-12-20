@@ -1235,18 +1235,31 @@ dialog.nav-sheet::backdrop {
 /* ------------------------------------------------------------------ */
 
 @media print {
+  @page {
+    margin: 12mm 14mm;
+  }
+
   :root {
     color-scheme: light;
   }
 
+  html,
+  body {
+    height: auto !important;
+    background: #fff !important;
+  }
+
   body {
     background: #fff !important;
-    color: #101418 !important;
-    font-size: 10.5pt;
+    color: #14100f !important;
+    font-size: 10pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .atmosphere,
-  .no-print {
+  .no-print,
+  dialog {
     display: none !important;
   }
 
@@ -1254,25 +1267,203 @@ dialog.nav-sheet::backdrop {
     display: block;
   }
 
+  main {
+    flex: none !important;
+  }
+
+  /* Only the résumé sheet should appear when printing /resume. The site
+     header, footer, skip link, progress bars and dialogs opt out with
+     `.no-print`. */
+  .resume-print-root {
+    padding-bottom: 0 !important;
+  }
+
+  .resume-print-container {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
   .print-sheet {
     max-width: none !important;
+    margin: 0 !important;
     padding: 0 !important;
     border: 0 !important;
+    border-radius: 0 !important;
     background: #fff !important;
-    color: #101418 !important;
+    box-shadow: none !important;
+    color: #14100f !important;
+    font-size: 9pt !important;
+    line-height: 1.4 !important;
   }
 
   .print-sheet * {
     color: #14100f !important;
     border-color: #e2d6d8 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
   }
 
   .print-sheet a {
-    text-decoration: underline;
-    text-decoration-color: #be123c;
+    color: #14100f !important;
+    text-decoration: none !important;
   }
 
-  @page {
-    margin: 16mm;
+  .print-sheet h3.label,
+  .print-sheet p.label.label-strong {
+    color: #9f1239 !important;
+    font-size: 7.8pt !important;
+    letter-spacing: 0.11em !important;
+    line-height: 1.3 !important;
+  }
+
+  .print-sheet .text-signal {
+    color: #9f1239 !important;
+  }
+
+  .print-sheet [class~="bg-line-strong"] {
+    background-color: #be123c !important;
+  }
+
+  /* Identity block: name, role, location, then a compact contact line. */
+  .print-sheet > header {
+    padding-bottom: 8pt !important;
+  }
+
+  .print-sheet > header > div {
+    display: block !important;
+  }
+
+  .print-sheet > header h2 {
+    font-size: 22pt !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .print-sheet > header p {
+    font-size: 8.8pt !important;
+    line-height: 1.35 !important;
+    margin-top: 2pt !important;
+  }
+
+  .print-sheet > header ul {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 1pt 10pt !important;
+    margin-top: 6pt !important;
+  }
+
+  .print-sheet > header li {
+    display: inline-flex !important;
+    align-items: baseline !important;
+    gap: 3pt !important;
+    font-size: 8pt !important;
+  }
+
+  .print-sheet > header li span {
+    margin-left: 0 !important;
+    font-size: 7.5pt !important;
+    color: #5b5560 !important;
+  }
+
+  /* Sections and body copy */
+  .print-sheet section {
+    margin-top: 9pt !important;
+    padding-top: 7pt !important;
+    scroll-margin-top: 0 !important;
+  }
+
+  .print-sheet #resume-summary {
+    margin-top: 0 !important;
+    padding-top: 8pt !important;
+  }
+
+  .print-sheet p,
+  .print-sheet li,
+  .print-sheet dd,
+  .print-sheet dt {
+    font-size: 8.8pt !important;
+    line-height: 1.4 !important;
+  }
+
+  .print-sheet .text-sm {
+    font-size: 8.8pt !important;
+  }
+
+  .print-sheet [class~="text-xs"],
+  .print-sheet [class~="text-[10px]"],
+  .print-sheet [class~="text-[11px]"] {
+    font-size: 7.6pt !important;
+  }
+
+  .print-sheet ul,
+  .print-sheet dl {
+    margin-top: 4pt !important;
+  }
+
+  .print-sheet ul > li + li {
+    margin-top: 2pt !important;
+  }
+
+  .print-sheet #resume-projects > ul {
+    margin-top: 6pt !important;
+  }
+
+  .print-sheet #resume-projects > ul > li + li {
+    margin-top: 7pt !important;
+  }
+
+  .print-sheet #resume-open-source > ul > li + li,
+  .print-sheet #resume-training > ul > li + li {
+    margin-top: 5pt !important;
+  }
+
+  .print-sheet #resume-open-source ul ul > li + li,
+  .print-sheet #resume-training ul > li + li,
+  .print-sheet #resume-achievements ul > li + li {
+    margin-top: 2pt !important;
+  }
+
+  .print-sheet #resume-skills dl {
+    display: grid !important;
+    grid-template-columns: 8.6rem 1fr !important;
+    gap: 2pt 10pt !important;
+  }
+
+  .print-sheet > footer {
+    margin-top: 10pt !important;
+    padding-top: 6pt !important;
+    gap: 2pt !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-sheet > footer p {
+    font-size: 7.4pt !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Pagination: keep headings with their first row and never split an item. */
+  .print-sheet h2,
+  .print-sheet h3,
+  .print-sheet p.label.label-strong {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-sheet li,
+  .print-sheet #resume-open-source > ul > li,
+  .print-sheet #resume-training > ul > li,
+  .print-sheet #resume-achievements > ul > li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-sheet #resume-education,
+  .print-sheet #resume-skills,
+  .print-sheet #resume-achievements {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
