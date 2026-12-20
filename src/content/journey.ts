@@ -127,16 +127,31 @@ export const journey: JourneyItem[] = [
     ],
   },
   {
-    id: "mun",
-    order: 70,
-    period: "2025 – 2026",
+    id: "mun-core",
+    order: 66,
+    period: "Apr 2026 – Sep 2026",
     kind: "leadership",
-    title: "Technical Team — MUN Club",
-    org: "VIT Bhopal University",
+    title: "Technical Team Core Member",
+    org: "MUN Club · VIT Bhopal University",
     summary:
-      "Helped build event software used for committee sessions, including a chair dashboard and auction tooling.",
+      "Built event software for committee sessions, including session controls, speaker queues, timing logic and live auction state.",
     detail: [
-      "Worked on session controls, speaker queue operations, timing logic and real-time auction state for club events.",
+      "Worked across session controls, speaker queue operations and timing logic.",
+      "Built real-time auction state used during club events.",
+    ],
+  },
+  {
+    id: "mun-lead",
+    order: 76,
+    period: "Oct 2026 – Present",
+    kind: "leadership",
+    title: "Technical Lead",
+    org: "MUN Club · VIT Bhopal University",
+    summary:
+      "Lead the club's technical team, setting direction for the event software used across committee sessions and auctions.",
+    detail: [
+      "Promoted from Technical Team Core Member in October 2026.",
+      "Own technical planning and delivery for club event software.",
     ],
     href: "https://github.com/goyalk01/MUN",
   },

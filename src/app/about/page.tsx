@@ -142,8 +142,9 @@ export default function AboutPage() {
               <p className="prose-editorial">
                 Alongside independent builds I contribute to open-source
                 repositories and collaborate on campus technical teams —
-                including a six-member Smart India Hackathon team and event
-                software for a campus MUN club.
+                including a six-member Smart India Hackathon team and the MUN
+                Club, where I joined as a Technical Team Core Member and now
+                serve as Technical Lead.
               </p>
               <p className="prose-editorial">
                 I care about the details that make software dependable:

@@ -8,8 +8,8 @@ import { navItems, secondaryNav, site } from "@/lib/site";
 import { profile } from "@/content/profile";
 
 /**
- * Footer keeps the "signal" metaphor literal: a live UTC clock plus the same
- * link set used everywhere.
+ * Footer keeps the "signal" metaphor literal: a live India Standard Time clock
+ * plus the same link set used everywhere.
  */
 export function Footer() {
   const pathname = usePathname();
@@ -23,7 +23,7 @@ export function Footer() {
           hour: "2-digit",
           minute: "2-digit",
           second: "2-digit",
-          timeZone: "UTC",
+          timeZone: "Asia/Kolkata",
           hour12: false,
         }),
       );
@@ -56,7 +56,7 @@ export function Footer() {
             <p className="label mt-6 flex flex-wrap items-center gap-x-4 gap-y-1">
               <span className="inline-flex items-center gap-2">
                 <span className="status-dot" aria-hidden="true" />
-                {clock ? `${clock} UTC` : "— UTC"}
+                {clock ? `${clock} IST` : "— IST"}
               </span>
             </p>
           </div>

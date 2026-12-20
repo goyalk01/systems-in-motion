@@ -391,9 +391,11 @@ export default function ResumePage() {
               </li>
               <li>
                 <span className="font-medium text-ink">
-                  Technical team, MUN Club · VIT Bhopal
+                  Technical Lead, MUN Club · VIT Bhopal
                 </span>{" "}
-                · Built event software for committee sessions and auctions.
+                · Oct 2026 – Present. Promoted from Technical Team Core Member
+                (Apr – Sep 2026); built event software for committee sessions
+                and auctions.
               </li>
             </ul>
           </section>
