@@ -50,7 +50,7 @@ Press <kbd>/</kbd> or <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd> to open th
 
 - **Rendering.** Next.js 16.5 App Router, React 19, strict TypeScript, and Tailwind CSS v4. Every page is prerendered; there is no server endpoint.
 - **Motion.** GSAP and ScrollTrigger share a ticker with Lenis. Touch devices and visitors who prefer reduced motion get native scrolling.
-- **Signal Lens.** The hero starts with an SVG. The React Three Fiber scene loads after idle when the hero is visible, WebGL is available, and the device and motion preferences allow it.
+- **Signal Lens.** The hero starts with an SVG. The React Three Fiber scene loads after idle on desktop and touch devices, whenever the hero is visible, WebGL is available, and reduced motion is not requested.
 - **Onyx Red.** Near-black surfaces, crimson lines, and rose highlights carry through the interface and diagrams. Typography uses self-hosted Space Grotesk, Inter, and JetBrains Mono.
 
 ## Run locally

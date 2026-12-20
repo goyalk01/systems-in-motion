@@ -11,10 +11,10 @@ const SignalLensScene = dynamic(() => import("./SignalLensScene"), {
 function supportsWebGL(): boolean {
   try {
     const canvas = document.createElement("canvas");
-    return Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext("webgl2") || canvas.getContext("webgl")),
-    );
+    const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+    if (!gl) return false;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return Boolean(window.WebGLRenderingContext && gl);
   } catch {
     return false;
   }
@@ -24,8 +24,8 @@ function supportsWebGL(): boolean {
  * Static-first stage.
  *
  * 1. The SVG lens renders on the server and is always present.
- * 2. The 3D layer mounts only after idle, on a fine pointer, with motion
- *    allowed, with WebGL available and while the stage is on screen.
+ * 2. The 3D layer mounts after idle on touch and desktop alike, when motion
+ *    is allowed, WebGL is available and while the stage is on screen.
  * 3. If any condition fails, nothing is missing — the static lens remains.
  */
 export function SignalLensStage() {
@@ -40,10 +40,8 @@ export function SignalLensStage() {
 
     const motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)")
       .matches;
-    const pointerOk = window.matchMedia("(hover: hover) and (pointer: fine)")
-      .matches;
 
-    if (!motionOk || !pointerOk || !supportsWebGL()) return;
+    if (!motionOk || !supportsWebGL()) return;
 
     let cancelled = false;
     let timer = 0;
