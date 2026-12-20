@@ -82,7 +82,6 @@ export default async function CaseStudyPage({
   if (!project) notFound();
 
   const related = getRelatedProjects(project).slice(0, 3);
-  const isContribution = project.status === "merged-contribution";
 
   return (
     <article className="pb-24">
@@ -152,7 +151,7 @@ export default async function CaseStudyPage({
       </header>
 
       <div className="container-page">
-        {/* Honest status callout ---------------------------------------- */}
+        {/* Scope callout ------------------------------------------------ */}
         <Reveal className="mt-8">
           <div className="flex gap-3 rounded-[var(--radius-control)] border border-line bg-canvas-alt/70 p-4 md:p-5">
             <Info
@@ -160,11 +159,8 @@ export default async function CaseStudyPage({
               aria-hidden="true"
             />
             <p className="text-sm leading-relaxed text-ink-2">
-              <span className="font-medium text-ink">Scope note.</span>{" "}
-              {project.statusNote}{" "}
-              {isContribution
-                ? "Krish contributed a reviewed portion of an existing project; the repository and platform belong to its maintainers, not to Krish."
-                : "This is independent project work; no production usage, customer count or performance metric is asserted."}
+              <span className="font-medium text-ink">Scope.</span>{" "}
+              {project.statusNote}
             </p>
           </div>
         </Reveal>
@@ -253,14 +249,14 @@ export default async function CaseStudyPage({
               </div>
             </Block>
 
-            <Block id="validation" index="05" title="Validation and evidence">
+            <Block id="validation" index="05" title="Validation and limitations">
               <div className="panel p-5 md:p-6">
                 <div className="flex items-center gap-2">
                   <CheckCircle2
                     className="size-4 text-signal"
                     aria-hidden="true"
                   />
-                  <p className="label label-strong">What the evidence supports</p>
+                  <p className="label label-strong">Validation</p>
                 </div>
                 <ul className="mt-4 space-y-3">
                   {project.validation.map((item) => (
@@ -284,9 +280,7 @@ export default async function CaseStudyPage({
                     className="size-4 text-warm"
                     aria-hidden="true"
                   />
-                  <p className="label label-strong">
-                    Limitations · what is not claimed
-                  </p>
+                  <p className="label label-strong">Limitations</p>
                 </div>
                 <ul className="mt-4 space-y-3">
                   {project.limitations.map((item) => (
@@ -361,7 +355,7 @@ export default async function CaseStudyPage({
             </div>
 
             <div className="panel p-5">
-              <p className="label">Evidence links</p>
+              <p className="label">Source links</p>
               <ul className="mt-3 space-y-2">
                 {project.evidence.map((link) => (
                   <li key={link.href}>
@@ -387,9 +381,7 @@ export default async function CaseStudyPage({
                 ))}
               </ul>
               <p className="mt-4 text-xs leading-relaxed text-muted">
-                Opens on GitHub in a new tab. Case-study copy is derived from
-                the repository and the author’s own record; inspect the source
-                before relying on any detail.
+                Opens on GitHub in a new tab.
               </p>
             </div>
           </aside>

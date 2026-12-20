@@ -1,6 +1,5 @@
-import { ArrowRight, GraduationCap, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { profile } from "@/content/profile";
 
 /* ------------------------------------------------------------------ */
 /* Toolkit board                                                       */
@@ -263,97 +262,6 @@ export function OperatingLoop({
           );
         })}
       </ol>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Academic path                                                       */
-/* ------------------------------------------------------------------ */
-
-export function AcademicPath() {
-  return (
-    <div className="panel relative overflow-hidden p-6 md:p-8">
-      <div className="flex items-center justify-between gap-4">
-        <GraduationCap className="size-5 text-signal" aria-hidden="true" />
-        <span className="label">Academic record</span>
-      </div>
-      <h2 className="mt-5 font-display text-2xl font-medium tracking-tight text-ink">
-        {profile.degree}
-      </h2>
-      <p className="mt-2 text-sm text-ink-2">
-        {profile.university} · {profile.studyPeriod}
-      </p>
-
-      <div className="mt-7 grid gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-end sm:gap-8">
-        <div>
-          <p className="label">CGPA</p>
-          <p className="mt-1.5 font-display text-5xl font-medium tracking-tight text-signal">
-            {profile.cgpa}
-          </p>
-          <p className="mt-1 text-[11px] text-muted">{profile.cgpaAsOf}</p>
-        </div>
-
-        <svg
-          viewBox="0 0 360 104"
-          role="img"
-          aria-label="Programme timeline from August 2024 to expected graduation May 2028, currently around December 2026"
-          className="h-auto w-full"
-        >
-          <line x1="20" y1="58" x2="340" y2="58" stroke="var(--color-line)" strokeDasharray="2 5" />
-          <line x1="20" y1="58" x2="220" y2="58" stroke="var(--color-signal)" strokeOpacity="0.7" />
-          <line x1="20" y1="58" x2="220" y2="58" stroke="var(--color-signal)" strokeOpacity="0.8" className="trace-flow" />
-          {[
-            { x: 20, label: "2024", sub: "start", accent: "var(--color-muted)" },
-            { x: 220, label: "DEC 2026", sub: "CGPA 8.83", accent: "var(--color-signal)" },
-            { x: 340, label: "2028", sub: "expected", accent: "var(--color-aurora)" },
-          ].map((point) => (
-            <g key={point.label}>
-              <line x1={point.x} y1="46" x2={point.x} y2="70" stroke={point.accent} strokeOpacity="0.6" />
-              {point.accent === "var(--color-signal)" ? (
-                <>
-                  <circle className="pulse-soft" cx={point.x} cy="58" r="14" fill="none" stroke={point.accent} strokeOpacity="0.35" />
-                  <circle className="node-ping" cx={point.x} cy="58" r="14" fill="none" stroke={point.accent} strokeOpacity="0.45" />
-                </>
-              ) : null}
-              <circle cx={point.x} cy="58" r={point.accent === "var(--color-signal)" ? 6 : 4} fill="var(--color-canvas-alt)" stroke={point.accent} strokeWidth="1.5" />
-              <text x={point.x} y="32" textAnchor="middle" fill={point.accent === "var(--color-muted)" ? "var(--color-muted)" : point.accent} fontSize="9" fontFamily="var(--font-mono), monospace" letterSpacing="1.2">
-                {point.label}
-              </text>
-              <text x={point.x} y="86" textAnchor="middle" fill="var(--color-muted)" fontSize="8.5" fontFamily="var(--font-mono), monospace" letterSpacing="1.1">
-                {point.sub}
-              </text>
-            </g>
-          ))}
-        </svg>
-      </div>
-
-      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
-        <div className="bg-canvas-alt p-4">
-          <dt className="label">Graduating</dt>
-          <dd className="mt-1.5 font-display text-2xl font-medium tracking-tight text-ink">
-            2028
-          </dd>
-          <dd className="mt-1 text-[11px] text-muted">Expected · {profile.cohort}</dd>
-        </div>
-        <div className="bg-canvas-alt p-4">
-          <dt className="label">Programme</dt>
-          <dd className="mt-1.5 font-display text-2xl font-medium tracking-tight text-ink">
-            B.Tech CSE
-          </dd>
-          <dd className="mt-1 text-[11px] text-muted">Core · {profile.university}</dd>
-        </div>
-      </dl>
-
-      <p className="mt-5 text-xs leading-relaxed text-muted">
-        Coursework includes Data Structures & Algorithms, DBMS, Computer
-        Networks, Operating Systems, Cloud Computing, Applied Linear Algebra and
-        Probability & Statistics.
-      </p>
-      <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
-        <MapPin className="size-3.5" aria-hidden="true" />
-        {profile.location}
-      </p>
     </div>
   );
 }

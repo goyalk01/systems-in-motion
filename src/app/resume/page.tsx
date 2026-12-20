@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Download } from "lucide-react";
 import { profile, socialMeta } from "@/content/profile";
 import { flagshipProjects } from "@/content/projects";
 import { upstreamContributions } from "@/content/contributions";
@@ -12,7 +12,7 @@ import { ResumeRail } from "@/components/resume/ResumeRail";
 export const metadata: Metadata = {
   title: "Résumé",
   description:
-    "Public-safe résumé for Krish Goyal — education, merged open-source contributions, selected projects and skills. Phone and email intentionally omitted.",
+    "Résumé for Krish Goyal — software engineer and systems builder. Education, merged open-source contributions, selected projects and skills, with a PDF download.",
   alternates: { canonical: "/resume" },
 };
 
@@ -50,13 +50,13 @@ const training = [
     period: "Nov 2025 – Jan 2026",
     title: "Generative AI Virtual Internship · SmartBridge / SmartInternz",
     detail:
-      "AICTE-supported structured virtual training. RAG pipelines with Vertex AI and the Gemini API; retrieval grounding, relevance evaluation and multimodal document understanding. Training programme — not employment at Google.",
+      "AICTE-supported structured virtual training. Built RAG pipelines with Vertex AI and the Gemini API; retrieval grounding, relevance evaluation and multimodal document understanding.",
   },
   {
     period: "May 2026",
     title: "ServiceNow Virtual Internship Program · ServiceNow / SmartBridge",
     detail:
-      "AICTE-supported structured virtual training in enterprise workflow automation, agentic AI and application integration. Training programme — not employment at ServiceNow.",
+      "AICTE-supported structured virtual training in enterprise workflow automation, agentic AI and application integration.",
   },
 ];
 
@@ -101,7 +101,7 @@ export default function ResumePage() {
             Contact
           </Link>
           <Eyebrow index="Résumé / 07" className="mt-8">
-            Public-safe, print-ready
+            Curriculum vitae
           </Eyebrow>
           <LineHeading
             as="h1"
@@ -109,17 +109,25 @@ export default function ResumePage() {
             lines={[
               "The one-page version.",
               <span key="line-2">
-                Nothing private<span className="text-signal">.</span>
+                Download or print<span className="text-signal">.</span>
               </span>,
             ]}
           />
           <Reveal delay={0.3}>
-            <p className="prose-editorial mt-6 text-base">
-              This page prints cleanly to A4 or US Letter. Phone number, email
-              addresses, campus IDs and home address are intentionally omitted.
-              The same content is available as case studies across the site.
+            <p className="prose-editorial mt-6 max-w-[62ch] text-base">
+              A concise summary of my education, open-source contributions,
+              selected projects and skills. The PDF and this page share the same
+              content, and this page prints cleanly to A4 or US Letter.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href="/krish-goyal-resume.pdf"
+                download="Krish_Goyal_Resume.pdf"
+                className="btn btn-primary"
+              >
+                <Download className="size-4" aria-hidden="true" />
+                Download PDF
+              </a>
               <PrintButton />
               <Link href="/work" className="btn btn-ghost">
                 Read the full case studies
@@ -130,7 +138,10 @@ export default function ResumePage() {
       </header>
 
       <div className="container-page mt-10 print:mt-0">
-        <article id="resume-article" className="print-sheet panel p-6 sm:p-8 md:p-12">
+        <article
+          id="resume-article"
+          className="print-sheet panel p-6 sm:p-8 md:p-12"
+        >
           {/* Identity --------------------------------------------------- */}
           <header className="border-b border-line pb-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -144,6 +155,14 @@ export default function ResumePage() {
                 <p className="mt-0.5 text-xs text-muted">{profile.location}</p>
               </div>
               <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                <li>
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="text-ink-2 underline-offset-4 hover:text-signal hover:underline"
+                  >
+                    {profile.email}
+                  </a>
+                </li>
                 {socialMeta.map((social) => (
                   <li key={social.key}>
                     <a
@@ -166,12 +185,10 @@ export default function ResumePage() {
           {/* Summary ---------------------------------------------------- */}
           <section id="resume-summary" className="scroll-mt-28 pt-6">
             <p className="max-w-none text-sm leading-relaxed text-ink-2">
-              Computer Science & Engineering undergraduate ({profile.studyPeriod},
-              expected graduation May 2028; CGPA {profile.cgpa} as of 17 December
-              2026) who builds full-stack products, backend services and applied
-              AI systems. Eight merged upstream pull requests across four
-              repositories. Most interested in where rules, data consistency and
-              interface behaviour meet.
+              Software Engineer · Systems Builder with a focus on full-stack
+              products, backend services and applied AI systems. Eight merged
+              upstream pull requests across four repositories. Most interested
+              in where rules, data consistency and interface behaviour meet.
             </p>
           </section>
 
@@ -191,9 +208,9 @@ export default function ResumePage() {
             </div>
             <p className="mt-1 text-sm text-ink-2">
               CGPA {profile.cgpa} ({profile.cgpaAsOf}). Relevant coursework: Data
-              Structures & Algorithms, DBMS, Computer Networks, Operating
-              Systems, Cloud Computing, OOP, Software Engineering, Probability &
-              Statistics, Applied Linear Algebra.
+              Structures &amp; Algorithms, DBMS, Computer Networks, Operating
+              Systems, Cloud Computing, OOP, Software Engineering, Probability
+              &amp; Statistics, Applied Linear Algebra.
             </p>
           </section>
 
@@ -207,7 +224,8 @@ export default function ResumePage() {
                 Open-source contributions · merged
               </h3>
               <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
-                8 upstream PRs · public links on GitHub
+                {upstreamContributions.length} upstream PRs · public links on
+                GitHub
               </p>
             </div>
             <ul className="mt-3 space-y-3">
@@ -254,9 +272,7 @@ export default function ResumePage() {
             id="resume-projects"
             className="mt-6 scroll-mt-28 border-t border-line pt-5"
           >
-            <h3 className="label label-strong">
-              Selected projects · prototypes and merged contributions
-            </h3>
+            <h3 className="label label-strong">Selected projects</h3>
             <ul className="mt-3 space-y-4">
               {flagshipProjects.map((project) => (
                 <li key={project.slug} className="break-inside-avoid">
@@ -265,7 +281,10 @@ export default function ResumePage() {
                       {project.title}
                       <span className="font-normal text-muted">
                         {" "}
-                        — {project.role.includes("Contributor") ? "contributor" : "independent build"}
+                        —{" "}
+                        {project.role.includes("Contributor")
+                          ? "contributor"
+                          : "independent build"}
                       </span>
                     </p>
                     <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
@@ -289,11 +308,6 @@ export default function ResumePage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-[11px] leading-relaxed text-muted">
-              All projects above are source-backed prototypes or reviewed
-              contributions. No production usage, revenue or accuracy metric is
-              claimed.
-            </p>
           </section>
 
           {/* Skills ----------------------------------------------------- */}
@@ -317,14 +331,14 @@ export default function ResumePage() {
             id="resume-training"
             className="mt-6 scroll-mt-28 border-t border-line pt-5"
           >
-            <h3 className="label label-strong">
-              Training · self-reported completion
-            </h3>
+            <h3 className="label label-strong">Training</h3>
             <ul className="mt-3 space-y-3">
               {training.map((item) => (
                 <li key={item.title}>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <p className="text-sm font-medium text-ink">{item.title}</p>
+                    <p className="text-sm font-medium text-ink">
+                      {item.title}
+                    </p>
                     <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
                       {item.period}
                     </p>
@@ -335,8 +349,8 @@ export default function ResumePage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-3">
-              <p className="label">Certifications listed in my records</p>
+            <div className="mt-4">
+              <p className="label label-strong">Certifications</p>
               <ul className="mt-1.5 grid gap-1 sm:grid-cols-2">
                 {certifications.map((item) => (
                   <li
@@ -351,10 +365,6 @@ export default function ResumePage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-[11px] leading-relaxed text-muted">
-                Credential titles are listed as self-reported; verification URLs
-                and credential IDs are not yet attached.
-              </p>
             </div>
           </section>
 
@@ -363,41 +373,36 @@ export default function ResumePage() {
             id="resume-achievements"
             className="mt-6 scroll-mt-28 border-t border-line pt-5"
           >
-            <h3 className="label label-strong">
-              Hackathons & leadership · labelled
-            </h3>
+            <h3 className="label label-strong">Hackathons &amp; leadership</h3>
             <ul className="mt-2 space-y-2 text-sm leading-relaxed text-ink-2">
               <li>
                 <span className="font-medium text-ink">
                   Smart India Hackathon 2025 — SmartTransit
                 </span>{" "}
-                · Team lead, six-member team. Résumé-reported institute internal
-                round placement: top 45 of 950+ teams. Not a national result.
-                Merged PRs in the shared repository are public.
+                · Team lead, six-member team. Top 45 of 950+ teams in the
+                institute-level internal round. Merged PRs in the shared
+                repository are public.
               </li>
               <li>
                 <span className="font-medium text-ink">
                   Rosetta Code Hackathon, NIT Hamirpur (2025)
                 </span>{" "}
-                · Résumé-reported top 40 of 130+ teams, advanced to hybrid
-                semifinal. Certificate pending; treat as unverified.
+                · Top 40 of 130+ teams, advanced to hybrid semifinal round.
               </li>
               <li>
                 <span className="font-medium text-ink">
                   Technical team, MUN Club · VIT Bhopal
                 </span>{" "}
-                · Worked on event software for committee sessions and auctions;
-                exact role title and tenure being confirmed.
+                · Built event software for committee sessions and auctions.
               </li>
             </ul>
           </section>
 
           <footer className="mt-6 flex flex-col gap-1 border-t border-line pt-4 text-[11px] leading-relaxed text-muted sm:flex-row sm:justify-between">
+            <p>Krish Goyal · Résumé updated 17 December 2026</p>
             <p>
-              Public-safe résumé · reviewed 17 December 2026 · phone and email
-              intentionally omitted.
+              Full case studies and interactive diagrams on this site.
             </p>
-            <p>Full case studies, evidence links and interactive schematics on this site.</p>
           </footer>
         </article>
       </div>

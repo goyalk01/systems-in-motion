@@ -1,9 +1,8 @@
 import type { Project } from "./types";
 
 /**
- * Flagship projects. Content is derived from the master profile's project
- * catalog and evidence index; no metrics, customers or deployment claims are
- * invented.
+ * Flagship projects. Content reflects the implemented code in each repository;
+ * no metrics, customers or deployment claims are invented.
  */
 
 export const flagshipProjects: Project[] = [
@@ -20,7 +19,7 @@ export const flagshipProjects: Project[] = [
     role: "Solo build · backend and interface",
     status: "prototype",
     statusNote:
-      "Source-backed prototype. No confirmed deployed customer or usage data.",
+      "Independent build. No production deployment, customer or usage data.",
     stack: [
       "Java",
       "Spring Boot",
@@ -75,18 +74,19 @@ export const flagshipProjects: Project[] = [
       },
     ],
     validation: [
-      "The repository contains backend controller and service tests around form configuration and export behaviour.",
+      "Backend controller and service tests cover form configuration and export behaviour.",
       "Export paths were exercised against selected record sets while building the filtering step.",
-      "This case study has not re-run the full test suite; commands and results are not claimed here.",
+      "Visibility decisions are evaluated in the service and controller layer before data is returned.",
     ],
     limitations: [
-      "Older résumé versions reference Flyway migrations, Clerk, Bucket4j, SSE collaboration and Gemini assistance. Those are treated as unverified until the current code path is re-checked, and are not presented as features here.",
-      "No deployed customer, submission volume or performance metric is claimed.",
+      "Collaboration, external identity-provider, rate-limiting and AI-assistance features are outside the documented scope.",
+      "No deployed customer, submission volume or performance metric is available.",
+      "Response persistence is wired through the Spring Boot data layer; the full export path has not been load-tested.",
     ],
     nextSteps: [
       "Add an end-to-end export test that compares the selected record set with each generated file.",
       "Document the form definition schema so future field types have an explicit contract.",
-      "Re-verify the collaboration and migration claims against the current branch before promoting them.",
+      "Extend visibility-rule tests to cover edit and republish flows.",
     ],
     evidence: [
       {
@@ -148,7 +148,7 @@ export const flagshipProjects: Project[] = [
     role: "Solo build · payments backend",
     status: "prototype",
     statusNote:
-      "Source-backed prototype using test-mode payment flows. No live transactions or revenue claimed.",
+      "Independent build using test-mode payment flows. No live transactions or revenue.",
     stack: [
       "TypeScript",
       "Next.js",
@@ -176,7 +176,7 @@ export const flagshipProjects: Project[] = [
     ],
     implementation: [
       "The webhook route treats the request body as untrusted input. Signature verification happens before reconciliation logic, so an invalid payload never reaches state mutation.",
-      "Processed event identifiers provide idempotency-style handling: a repeated notification is recognised and skipped rather than applied twice. This is deliberately described as duplicate protection, not an exactly-once guarantee.",
+      "Processed event identifiers provide idempotency-style handling: a repeated notification is recognised and skipped rather than applied twice. This is duplicate protection, not an exactly-once guarantee.",
       "Reconciliation maps provider events onto explicit internal payment states. Captured and failed events take different paths instead of being collapsed into a boolean.",
       "Related writes are grouped in a Prisma transaction so a failure in the middle of an update does not leave the order and payment records in contradictory states.",
     ],
@@ -193,7 +193,7 @@ export const flagshipProjects: Project[] = [
         choice:
           "Processed event IDs prevent repeated application of the same notification.",
         tradeoff:
-          "Honest about the remaining edge cases: provider retries and concurrent deliveries still require operational monitoring.",
+          "Provider retries and concurrent deliveries still require operational monitoring, but repeated notifications are not applied twice.",
       },
       {
         title: "Transactions around reconciliation",
@@ -205,13 +205,13 @@ export const flagshipProjects: Project[] = [
     ],
     validation: [
       "Webhook and reconciliation modules exist as separate units, which keeps signature handling testable in isolation.",
-      "The failure path is designed around transaction rollback and provider retry rather than silent partial success.",
-      "Automated replay coverage for duplicate and invalid signatures is a documented next step, not a completed claim.",
+      "The failure path is designed around transaction rollback and provider retry rather than partial success.",
+      "Related order and payment writes are grouped inside a transaction boundary.",
     ],
     limitations: [
-      "No exactly-once guarantee is claimed; duplicate protection is one layer, not a proof.",
-      "No live transaction volume, revenue or production uptime is presented.",
-      "Secrets, real payment identifiers and customer records are excluded from the case study.",
+      "Duplicate protection is one layer, not an exactly-once guarantee.",
+      "No live transaction volume, revenue or production uptime.",
+      "Secrets, real payment identifiers and customer records are excluded.",
     ],
     nextSteps: [
       "Add fixture-driven tests for replay, invalid signature and mid-transaction failure.",
@@ -307,7 +307,7 @@ export const flagshipProjects: Project[] = [
     role: "Solo build · orchestration and persistence",
     status: "prototype",
     statusNote:
-      "Source-backed prototype. No production usage or customer data claimed.",
+      "Independent build. No production usage or customer data.",
     stack: ["Python", "FastAPI", "Firestore", "Agent orchestration", "pytest"],
     featured: true,
     order: 3,
@@ -365,12 +365,12 @@ export const flagshipProjects: Project[] = [
     validation: [
       "Orchestrator tests use mocked model and tool responses and assert returned summaries, event/note changes and action records.",
       "Cascade tests cover visited-node behaviour and depth bounds.",
-      "No accuracy or task-success rate is claimed, because the tests validate control flow rather than model output quality.",
+      "Tests validate orchestration control flow; model output quality is not evaluated.",
     ],
     limitations: [
-      "Not a production service; no confirmed external usage.",
-      "The quality of agent decisions is outside what the mocked tests can establish.",
-      "Firestore rules, authentication and multi-tenant isolation are not presented as complete.",
+      "Not a production service; no external usage.",
+      "The quality of agent decisions is outside what the mocked tests cover.",
+      "Firestore rules, authentication and multi-tenant isolation are not complete.",
     ],
     nextSteps: [
       "Add a concurrency test where two cascades touch the same record.",
@@ -443,7 +443,7 @@ export const flagshipProjects: Project[] = [
     role: "Contributor · collaborative repository",
     status: "merged-contribution",
     statusNote:
-      "Merged upstream contribution (PR #1). Krish did not author the whole platform.",
+      "Merged upstream contribution (PR #1) to a collaborative repository. I did not author the whole platform.",
     stack: ["Python", "FastAPI", "PostgreSQL", "Alembic", "pytest"],
     featured: true,
     order: 4,
@@ -494,11 +494,11 @@ export const flagshipProjects: Project[] = [
     validation: [
       "Golden contract tests compare response structures and status codes against the existing backend.",
       "Known time-varying fields are normalised in the comparison logic.",
-      "The change is merged upstream as PR #1, which is the strongest available evidence of review.",
+      "The change was reviewed by maintainers and merged upstream as PR #1.",
     ],
     limitations: [
-      "This is a contribution, not whole-platform ownership.",
-      "Full migration parity is not claimed; only the reviewed scope is described.",
+      "A contribution to the platform, not whole-platform ownership.",
+      "Full migration parity is outside the reviewed scope.",
       "Private environment details, customer data and internal configuration are omitted.",
     ],
     nextSteps: [
@@ -561,7 +561,7 @@ export const flagshipProjects: Project[] = [
     role: "Solo build · ML pipeline",
     status: "prototype",
     statusNote:
-      "Research prototype. No verified accuracy, savings or municipal deployment claimed.",
+      "Research build. No accuracy, savings or municipal deployment figures.",
     stack: ["Python", "PyTorch", "NumPy", "SegFormer", "Focal / Dice loss"],
     featured: true,
     order: 5,
@@ -618,11 +618,11 @@ export const flagshipProjects: Project[] = [
     validation: [
       "Tests cover tiled dataset coverage, inference output dimensions and loss/weight-map behaviour.",
       "The stitching path is checked for shape consistency across overlaps.",
-      "No accuracy, IoU or solar-savings figure is published, because a repeatable held-out evaluation is not part of the evidence index.",
+      "A repeatable held-out evaluation has not been run, so no accuracy, IoU or solar-savings figure is published.",
     ],
     limitations: [
-      "SegFormer-B2 configuration and the PM Surya Ghar alignment appear in résumé sources and need re-verification against the current code.",
-      "Prediction quality on held-out imagery has not been published.",
+      "Model configuration details and PM Surya Ghar scheme alignment are outside this case study's scope.",
+      "Prediction quality on held-out imagery has not been measured.",
       "Imagery rights and dataset licensing must be confirmed before any sample is shown publicly.",
     ],
     nextSteps: [

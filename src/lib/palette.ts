@@ -1,22 +1,24 @@
 /**
- * Signal Graphite palette for WebGL/Three.js, which cannot parse CSS `var()`.
+ * Onyx Red palette for WebGL/Three.js, which cannot parse CSS `var()`.
  * These values mirror the `@theme` tokens in `src/app/globals.css`; any colour
  * added here should be added there first and kept in sync.
  */
 export const palette = {
-  canvas: "#07090d",
-  canvasAlt: "#0b0e13",
-  surface: "#10151d",
-  elevated: "#171e29",
-  lineStrong: "#536173",
-  ink: "#f2f5f8",
-  ink2: "#b4becf",
-  muted: "#8f9bad",
-  signal: "#75f5cf",
-  signalInk: "#09251d",
-  signalCore: "#0b3a31",
-  signalHighlight: "#f2fff9",
-  aurora: "#9e9cff",
-  spectral: "#5fb6f5",
-  warm: "#f4c389",
+  canvas: "#020203",
+  canvasAlt: "#08080a",
+  surface: "#0d0d10",
+  elevated: "#15151a",
+  lineStrong: "#5b4048",
+  ink: "#fafafa",
+  ink2: "#c9c9d2",
+  muted: "#90909d",
+  signal: "#f43f5e",
+  signalBright: "#fb7185",
+  signalInk: "#1c0308",
+  signalDeep: "#7f1d1d",
+  signalCore: "#3b0a13",
+  signalHighlight: "#fff1f2",
+  aurora: "#fb7185",
+  spectral: "#f2a7b2",
+  warm: "#f7b59d",
 } as const;

@@ -1,10 +1,7 @@
 /**
- * Verified merged contributions.
- * Source: Krish_Goyal_Master_Profile.md §5.3 and §12.2.
- *
- * Only merged PRs are counted. Closed-unmerged work (Dinam #36, AEGIS #2,
- * GreenPulse #3) and the Execra issue report #163 are intentionally excluded
- * from the merged record.
+ * Merged open-source contributions. Only merged PRs are counted; closed work
+ * (Dinam #36, AEGIS #2, GreenPulse #3) and the Execra issue report #163 are
+ * listed separately as not merged.
  */
 
 export interface Contribution {

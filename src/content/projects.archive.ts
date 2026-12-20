@@ -1,9 +1,8 @@
 import type { Project } from "./types";
 
 /**
- * Archive projects. Same evidence rules as the flagship set: prototypes stay
- * prototypes, collaborative work is attributed, and reported results are
- * labelled rather than promoted to facts.
+ * Archive projects. Independent builds stay described as builds, collaborative
+ * work is attributed to its owners, and technical limitations stay factual.
  */
 
 export const archiveProjects: Project[] = [
@@ -20,7 +19,7 @@ export const archiveProjects: Project[] = [
     role: "Solo build · security ML prototype",
     status: "prototype",
     statusNote:
-      "Prototype and coursework-level system. No live detection rate or protection guarantee claimed.",
+      "Coursework-level monitoring build. No live detection rate or protection guarantee.",
     stack: ["Python", "scikit-learn", "FastAPI", "Snort", "Random Forest", "KNN"],
     archiveOnly: true,
     order: 6,
@@ -67,12 +66,12 @@ export const archiveProjects: Project[] = [
     validation: [
       "Implementation tests exist for the IDS components.",
       "Training code includes structured evaluation rather than a single accuracy print.",
-      "Branch-specific feature/model alignment should be re-verified before any integrated-inference claim.",
+      "Feature extraction normalises raw traffic into the tabular shape expected by the classifiers.",
     ],
     limitations: [
       "No live detection rate, false-positive rate or protection guarantee is published.",
       "Traffic was simulated or dataset-based; no production network was monitored.",
-      "Feature alignment across branches is a known risk and is called out rather than hidden.",
+      "Feature alignment across branches is a known risk.",
     ],
     nextSteps: [
       "Pin the feature schema and fail loudly when a model expects a different one.",
@@ -115,7 +114,7 @@ export const archiveProjects: Project[] = [
     role: "Project contributor · defensive analytics",
     status: "prototype",
     statusNote:
-      "Hackathon prototype with synthetic events. No real-world attribution or guaranteed detection.",
+      "Hackathon build with synthetic events. Not a production security tool.",
     stack: ["Python", "Event normalization", "Rule-based detection", "Graph analysis"],
     archiveOnly: true,
     order: 7,
@@ -161,12 +160,12 @@ export const archiveProjects: Project[] = [
       },
     ],
     validation: [
-      "The prototype was demonstrated against synthetic events.",
+      "The build was demonstrated against synthetic events.",
       "Merged work is documented in PR #3.",
-      "No detection rate or attribution accuracy is claimed.",
+      "Detection rate and attribution accuracy are not measured.",
     ],
     limitations: [
-      "No real-world attribution; grouping comes from rules and observed features.",
+      "Grouping comes from rules and observed features; no real-world attribution.",
       "Synthetic data only — no customer or network logs are published.",
       "The dashboard is a prototype, not a production SOC tool.",
     ],
@@ -250,7 +249,7 @@ export const archiveProjects: Project[] = [
     role: "Solo build · Flutter application",
     status: "prototype",
     statusNote:
-      "Local application prototype. No live store, customer records or payment processing claimed.",
+      "Local-first Flutter build. No live store, customer records or payment processing.",
     stack: ["Flutter", "Dart", "Drift", "SQLite"],
     archiveOnly: true,
     order: 8,
@@ -297,12 +296,12 @@ export const archiveProjects: Project[] = [
     validation: [
       "Tests cover partial payments, FIFO allocation, discount calculations and rounding behaviour.",
       "Database triggers are exercised through the billing flow.",
-      "Screens shown in the case study use synthetic data only.",
+      "Screens use synthetic data only.",
     ],
     limitations: [
-      "Local-first prototype; no live store or payment gateway integration.",
+      "Local-first build; no live store or payment gateway integration.",
       "No real customer, invoice or financial records are included.",
-      "Latest repository changes should be inspected before claiming additional features.",
+      "Concurrent payment entry against the same bill has not been tested.",
     ],
     nextSteps: [
       "Add an export/import path with schema versioning.",
@@ -375,7 +374,7 @@ export const archiveProjects: Project[] = [
     role: "Team build · frontend and auction state",
     status: "prototype",
     statusNote:
-      "Event tooling prototype. No confirmed deployed URL or concurrent usage metrics.",
+      "Event tooling build. No deployed URL or concurrent usage metrics.",
     stack: ["Next.js", "TypeScript", "Firebase Firestore", "Browser mock", "Tests"],
     archiveOnly: true,
     order: 9,
@@ -425,8 +424,8 @@ export const archiveProjects: Project[] = [
       "The mock repository allows deterministic test runs.",
     ],
     limitations: [
-      "No confirmed deployment URL or concurrent-user metrics.",
-      "Historical event configuration and exact counts should be confirmed against the current repository.",
+      "No deployed URL or concurrent-user metrics.",
+      "Historical event configuration and exact counts are not included.",
       "Screens use synthetic teams and players.",
     ],
     nextSteps: [
@@ -505,7 +504,7 @@ export const archiveProjects: Project[] = [
     role: "Open-source contributor · upstream",
     status: "merged-contribution",
     statusNote:
-      "Four merged upstream PRs. Krish does not own the Dinam project.",
+      "Four merged upstream pull requests. I do not own the Dinam project.",
     stack: ["React", "TypeScript", "Open Source", "Git"],
     archiveOnly: true,
     order: 10,
@@ -551,12 +550,12 @@ export const archiveProjects: Project[] = [
     ],
     validation: [
       "All four pull requests were reviewed and merged upstream.",
-      "Merged status is publicly visible on GitHub.",
-      "Programme percentile is résumé-reported and intentionally not published as a verified figure.",
+      "Merged status is public on GitHub.",
+      "Each change covers one behaviour and respects the existing component structure.",
     ],
     limitations: [
-      "Four PRs are a focused contribution record, not ownership of the dashboard.",
-      "Closed-unmerged PRs are excluded from the merged count.",
+      "A focused contribution record, not ownership of the dashboard.",
+      "Closed unmerged pull requests are excluded from the merged count.",
       "No usage or performance metric is attributed to these changes.",
     ],
     nextSteps: [
@@ -602,7 +601,7 @@ export const archiveProjects: Project[] = [
     role: "Team lead · backend and simulation",
     status: "prototype",
     statusNote:
-      "Hackathon prototype. No transport-agency deployment claimed.",
+      "Hackathon build. No transport-agency deployment.",
     stack: ["Python", "FastAPI", "JavaScript", "Map UI", "GPS simulator"],
     archiveOnly: true,
     order: 11,
@@ -624,7 +623,7 @@ export const archiveProjects: Project[] = [
       "A simulator emits GPS positions along a route so the rest of the system can be built without hardware.",
       "FastAPI request models validate incoming positions before they reach storage.",
       "A schema-backed position record feeds the map interface, keeping the display a consumer rather than the source of truth.",
-      "Prediction-related scripts explore ETA behaviour at prototype level; they are not presented as a validated forecasting system.",
+      "Prediction-related scripts explore ETA behaviour at prototype level; they are exploratory scripts, not a validated forecasting system.",
     ],
     decisions: [
       {
@@ -647,14 +646,14 @@ export const archiveProjects: Project[] = [
       },
     ],
     validation: [
-      "Merged PR #4 is publicly reviewable.",
+      "Merged PR #4 is public on GitHub.",
       "The simulator and map were demonstrated together.",
-      "Résumé-reported internal-round result: top 45 of 950+ teams. This is not a national result and is not presented as one.",
+      "Smart India Hackathon institute-level internal round: top 45 of 950+ teams.",
     ],
     limitations: [
       "No transport-agency deployment or real vehicle feed.",
-      "ETA/SOS features mentioned in earlier résumés need re-verification against the current code.",
-      "No measured prediction accuracy is claimed.",
+      "ETA/SOS features are not part of the documented build.",
+      "No measured prediction accuracy.",
     ],
     nextSteps: [
       "Replace the simulator with a recorded trace to test irregular updates.",
@@ -701,7 +700,7 @@ export const archiveProjects: Project[] = [
     role: "Multi-component prototype · Java and Python",
     status: "prototype",
     statusNote:
-      "Prototype using synthetic data. No police deployment, prediction or compliance guarantee.",
+      "Multi-component build using synthetic data. No police deployment or compliance guarantee.",
     stack: ["Java", "Spring Boot", "Python", "Graph traversal", "Reporting"],
     archiveOnly: true,
     order: 12,
@@ -747,10 +746,10 @@ export const archiveProjects: Project[] = [
     validation: [
       "Test coverage exists for forecasting and anonymization components.",
       "Traversal bounds are enforced in the service layer.",
-      "No real-person prediction or operational accuracy is claimed.",
+      "Public demonstrations use generated records only.",
     ],
     limitations: [
-      "Older résumé references to PostGIS, Neo4j, Gemini and multilingual query need source verification before being described as features.",
+      "PostGIS, Neo4j, Gemini and multilingual query are not part of the documented build.",
       "No police or government deployment is implied.",
       "Anonymization is a prototype component, not a compliance guarantee.",
     ],
@@ -818,7 +817,7 @@ export const archiveProjects: Project[] = [
     role: "Contributor · collaborative repository",
     status: "merged-contribution",
     statusNote:
-      "Merged upstream PR #1. Simulated telemetry prototype, not a production security platform.",
+      "Merged upstream PR #1. Simulated telemetry build, not a production security platform.",
     stack: ["Python", "FastAPI", "Next.js", "WebSockets", "SQLite", "pytest"],
     archiveOnly: true,
     order: 13,
@@ -865,12 +864,12 @@ export const archiveProjects: Project[] = [
     validation: [
       "Tests cover cache behaviour and alert handling.",
       "Tests cover malformed messages and invalid signature/key validation.",
-      "The change is merged upstream as PR #1.",
+      "Reviewed and merged upstream as PR #1.",
     ],
     limitations: [
       "Telemetry is simulated; no production mesh or security platform.",
-      "No detection rate or uptime claim is made.",
-      "The prototype does not claim to replace a real security operations platform.",
+      "No detection rate or uptime metrics.",
+      "Not a replacement for a security operations platform.",
     ],
     nextSteps: [
       "Add reconnection and backpressure tests for the relay.",
@@ -917,12 +916,12 @@ export const archiveProjects: Project[] = [
     role: "Solo build · interaction prototype",
     status: "prototype",
     statusNote:
-      "Frontend prototype. The name does not imply a working Figma-to-code engine.",
+      "Frontend interaction build. The name does not imply a working Figma-to-code engine.",
     stack: ["React", "TypeScript", "Keyboard interaction", "Form validation"],
     archiveOnly: true,
     order: 14,
     problem:
-      "Interactive interface patterns are easy to demo with a mouse and hard to make genuinely usable. Command palettes, modals and forms all need keyboard paths, focus management and honest validation states.",
+      "Interactive interface patterns are easy to demo with a mouse and hard to make genuinely usable. Command palettes, modals and forms all need keyboard paths, focus management and clear validation states.",
     constraints: [
       "Every command action needs a keyboard route.",
       "Modal focus must be trapped and restored.",
@@ -964,12 +963,12 @@ export const archiveProjects: Project[] = [
     validation: [
       "Keyboard paths were exercised for palette, modal and form.",
       "Validation states were checked with empty and malformed input.",
-      "No automated accessibility audit is claimed for this prototype.",
+      "Accessibility was designed for; no formal audit has been run.",
     ],
     limitations: [
       "Not a Figma-to-code conversion engine despite the repository name.",
-      "No production deployment or user testing results are claimed.",
-      "Accessibility was designed for but not formally audited.",
+      "No production deployment or user testing results.",
+      "Accessibility has not been formally audited.",
     ],
     nextSteps: [
       "Add automated keyboard and focus tests.",

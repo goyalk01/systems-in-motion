@@ -3,7 +3,7 @@ import { cx } from "@/lib/utils";
 
 /**
  * Accent lookup resolves to the same CSS custom properties used everywhere
- * else on the site, so glyphs can never drift from the Signal Graphite theme.
+ * else on the site, so glyphs can never drift from the Onyx Red theme.
  */
 const accentVar: Record<Accent, string> = {
   signal: "var(--color-signal)",

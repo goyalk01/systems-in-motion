@@ -166,12 +166,12 @@ export function StateReplay({ data }: { data: StateReplayInteraction }) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="truncate text-sm text-ink">{event.label}</span>
+                  <span className="break-words text-sm leading-snug text-ink">{event.label}</span>
                   <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
                     → {event.stateAfter}
                   </span>
                 </span>
-                <span className="mt-0.5 block truncate font-mono text-[10px] text-muted">
+                <span className="mt-0.5 block break-words font-mono text-[10px] leading-relaxed text-muted">
                   {event.input}
                 </span>
               </span>

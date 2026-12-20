@@ -5,7 +5,6 @@ import { Eyebrow, SectionHeader } from "@/components/ui/primitives";
 import { LineHeading, Reveal } from "@/components/motion/Reveal";
 import { MagneticLink } from "@/components/motion/MagneticLink";
 import {
-  AcademicPath,
   OperatingLoop,
   SitePipeline,
   ToolkitBoard,
@@ -14,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Krish Goyal is a Computer Science & Engineering undergraduate at VIT Bhopal University building full-stack software, backend services and applied AI.",
+    "Krish Goyal is a software engineer and systems builder creating full-stack products, backend services and applied AI systems.",
   alternates: { canonical: "/about" },
 };
 
@@ -97,10 +96,10 @@ export default function AboutPage() {
           />
           <Reveal delay={0.35}>
             <p className="prose-editorial mt-8 text-lg">
-              I’m {profile.name}, a Computer Science & Engineering undergraduate
-              at {profile.university}. I build full-stack products, backend
-              services and applied AI systems, and I care most about the part
-              where rules, data and interfaces have to agree with each other.
+              I’m {profile.name}, a software engineer and systems builder. I
+              design and ship full-stack products, backend services and applied
+              AI systems, and I care most about the part where rules, data and
+              interfaces have to agree with each other.
             </p>
           </Reveal>
 
@@ -128,7 +127,7 @@ export default function AboutPage() {
             <div>
               <Eyebrow index="01">The short version</Eyebrow>
               <h2 className="section-title mt-5">
-                Undergraduate now, systems builder throughout.
+                From first constraint to shipped interface.
               </h2>
             </div>
             <div className="space-y-5">
@@ -141,18 +140,15 @@ export default function AboutPage() {
                 or one cycle turns an agent workflow into a hang.
               </p>
               <p className="prose-editorial">
-                I’m in my B.Tech programme at VIT Bhopal{" "}
-                <span className="text-ink">({profile.studyPeriod})</span> and
-                maintain a {profile.cgpa} CGPA. Alongside coursework I contribute
-                to open-source repositories, build independent prototypes and
-                lead or join campus technical teams — including a six-member
-                Smart India Hackathon team and technical work for the university
-                MUN club.
+                Alongside independent builds I contribute to open-source
+                repositories and collaborate on campus technical teams —
+                including a six-member Smart India Hackathon team and event
+                software for a campus MUN club.
               </p>
               <p className="prose-editorial">
-                I don’t present coursework or prototypes as production systems.
-                This site separates what is verified at the source from what is
-                my own report, and says so on every page where it matters.
+                I care about the details that make software dependable:
+                agreements enforced at boundaries, failure states that explain
+                themselves, and interfaces that stay legible under pressure.
               </p>
             </div>
           </div>
@@ -165,7 +161,7 @@ export default function AboutPage() {
               index="02"
               eyebrow="Toolkit"
               title="What I actually reach for."
-              description="A working toolkit, not a claim of expertise in all of it. Each item appears in at least one documented project or contribution."
+              description="The working toolkit behind the projects on this site, from backend services and data layers to interfaces and applied AI."
             />
           </Reveal>
 
@@ -184,16 +180,11 @@ export default function AboutPage() {
           <OperatingLoop items={interests} />
         </section>
 
-        {/* Education + site --------------------------------------------- */}
+        {/* How this site is built --------------------------------------- */}
         <section className="border-t border-line py-16">
-          <div className="grid gap-5 lg:grid-cols-2">
-            <Reveal>
-              <AcademicPath />
-            </Reveal>
-            <Reveal delay={0.08}>
-              <SitePipeline />
-            </Reveal>
-          </div>
+          <Reveal className="max-w-4xl">
+            <SitePipeline />
+          </Reveal>
         </section>
       </div>
     </div>

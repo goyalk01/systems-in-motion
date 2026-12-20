@@ -25,7 +25,7 @@ const process = [
   },
   {
     index: "04",
-    title: "Leave honest evidence",
+    title: "Show the work",
     body: "Prototype means prototype. Merged contribution means merged contribution. Tests, merged pull requests and source links stand in for invented metrics and fake testimonials.",
   },
 ];

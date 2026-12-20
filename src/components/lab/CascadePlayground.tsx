@@ -20,7 +20,7 @@ const NODES: LabNode[] = [
   { id: "E", label: "task 3", x: 47, y: 80 },
   { id: "F", label: "record 1", x: 67, y: 30 },
   { id: "G", label: "record 2", x: 67, y: 70 },
-  { id: "H", label: "record 3", x: 88, y: 50 },
+  { id: "H", label: "record 3", x: 84, y: 50 },
 ];
 
 const EDGES: [string, string][] = [

@@ -27,9 +27,9 @@ export default function WorkPage() {
             as="h1"
             className="route-title mt-6 text-ink"
             lines={[
-              "All work, with the",
+              "All work, from flagship",
               <span key="line-2">
-                caveats attached<span className="text-signal">.</span>
+                to archive<span className="text-signal">.</span>
               </span>,
             ]}
           />
@@ -37,9 +37,9 @@ export default function WorkPage() {
             <p className="prose-editorial mt-7">
               {allProjects.length} documented projects on one page —{" "}
               {flagship} flagship builds and {allProjects.length - flagship}{" "}
-              archive studies. Each entry says whether it is an independent
-              prototype or a merged contribution to someone else’s repository,
-              and links to the source.
+              archive studies. Each entry links to its source and notes whether
+              it is an independent build or a merged contribution to someone
+              else’s repository.
             </p>
           </Reveal>
         </div>

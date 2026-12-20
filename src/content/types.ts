@@ -1,13 +1,15 @@
 /**
  * Public content schema for the portfolio.
  *
- * Everything in `src/content` is public-safe by construction: no phone numbers,
- * private emails, university IDs, customer data, secrets or application history.
+ * Everything in `src/content` is safe to publish: no phone numbers, university
+ * IDs, home address, customer data, secrets or application history. The public
+ * contact email is intentionally published on the Contact and Résumé pages.
  *
  * Wording rules used throughout this folder:
- *  - "prototype" / "merged contribution" describe evidence, not production use.
- *  - Contributions to repositories owned by others are always labelled.
- *  - Unverified résumé-reported figures are either omitted or explicitly marked.
+ *  - "Independent build" / "Merged contribution" describe the nature and
+ *    ownership of the work, not production usage.
+ *  - Contributions to repositories owned by others are always attributed.
+ *  - Keep technical limitations factual and concise.
  */
 
 export const CATEGORIES = [

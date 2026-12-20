@@ -78,7 +78,7 @@ function ContributionList({
                   href={`https://github.com/${repo}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block truncate font-mono text-xs text-ink transition-colors hover:text-signal"
+                  className="block break-all font-mono text-xs leading-snug text-ink transition-colors hover:text-signal"
                 >
                   {repo}
                 </a>
@@ -193,11 +193,9 @@ export default function OpenSourcePage() {
           />
           <Reveal delay={0.35}>
             <p className="prose-editorial mt-8 text-lg">
-              My open-source record is counted strictly. Only pull requests that
-              were reviewed and merged appear below. Contributions to
-              repositories I don’t own are listed first; merged work inside my
-              own repositories appears separately because it is not external
-              validation.
+              Only reviewed and merged pull requests appear below.
+              Contributions to repositories I don’t own are listed first;
+              merged work inside my own repositories is kept separate.
             </p>
           </Reveal>
 
@@ -227,6 +225,9 @@ export default function OpenSourcePage() {
                 />
               </div>
             </div>
+            <p className="label border-t border-line px-5 py-2.5 text-[10px] md:hidden">
+              Swipe the diagram sideways to pan
+            </p>
           </Reveal>
         </div>
       </header>
@@ -239,7 +240,7 @@ export default function OpenSourcePage() {
               index="01"
               eyebrow="Upstream"
               title="Merged into repositories I don’t own."
-              description={`Reviewed changes across ${upstreamRepos.size} external projects. Each was accepted into the upstream codebase; I remain a contributor, not the owner of these projects.`}
+              description={`Reviewed changes accepted into ${upstreamRepos.size} external repositories. I’m a contributor on these projects, not their owner.`}
             />
           </Reveal>
           <div className="mt-8">
@@ -253,8 +254,8 @@ export default function OpenSourcePage() {
             <SectionHeader
               index="02"
               eyebrow="Owned repositories"
-              title="Merged work I can show, without inflating it."
-              description="Pull requests merged in repositories I own show day-to-day delivery habits, but nobody outside reviewed them. They are kept apart from upstream merged contributions."
+              title="Merged work in my own repositories."
+              description="Pull requests merged in repositories I own. They show day-to-day delivery habits and stay separate from upstream contributions, because these are my own projects."
             />
           </Reveal>
           <div className="mt-8">
@@ -269,7 +270,7 @@ export default function OpenSourcePage() {
               index="03"
               eyebrow="Counting rules"
               title="How a pull request becomes a number here."
-              description="The flow below is the whole rule set: merged only, external repositories counted upstream, owned repositories kept separate, and everything else routed out before it can inflate a total."
+              description="Merged only: external repositories count upstream, owned repositories are kept separate, and everything else is excluded."
             />
           </Reveal>
 
@@ -293,6 +294,9 @@ export default function OpenSourcePage() {
                 <CountingFlow />
               </div>
             </div>
+            <p className="label border-t border-line px-5 py-2.5 text-[10px] md:hidden">
+              Swipe the diagram sideways to pan
+            </p>
           </Reveal>
 
           <div className="mt-5 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
@@ -307,10 +311,9 @@ export default function OpenSourcePage() {
               <ul className="mt-5 space-y-4">
                 {[
                   "A contribution counts only when the pull request was merged, and links directly to the public PR.",
-                  "A merged documentation PR (SmartTransit #1) counts as a merged PR but is labelled as documentation, not counted as feature work.",
-                  "Closed, unmerged pull requests are excluded from every count. They are not silently reclassified as contributions.",
+                  "A merged documentation PR (SmartTransit #1) counts as a merged PR and is labelled as documentation, not feature work.",
+                  "Closed, unmerged pull requests are excluded from every count.",
                   "An issue report is not an implementation and is never counted as one.",
-                  "Programme rankings and hackathon results that exist only on a résumé are not published as verified achievements.",
                 ].map((line) => (
                   <li
                     key={line}
@@ -363,16 +366,14 @@ export default function OpenSourcePage() {
                 </li>
               </ul>
               <p className="mt-5 text-xs leading-relaxed text-muted">
-                SmartTransit’s résumé-reported internal-round placement (top 45
-                of 950+ teams in an institute-level Smart India Hackathon round)
-                and any GSSoC programme percentile are not presented here as
-                verified results.
+                Closed pull requests and issue reports are listed here for a
+                complete record, but never enter the merged totals.
               </p>
               <MagneticLink
                 href="/journey"
                 className="link-underline mt-5 text-sm font-medium text-signal"
               >
-                Read the labelled journey
+                Read the journey
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </MagneticLink>
             </Reveal>

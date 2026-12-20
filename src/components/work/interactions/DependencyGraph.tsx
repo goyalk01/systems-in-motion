@@ -110,7 +110,7 @@ export function DependencyGraph({ data }: { data: DependencyGraphInteraction }) 
                   className={cx(
                     "absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border px-2 py-1 font-mono text-[9px] leading-none tracking-wide transition-all duration-300 focus-visible:z-20 sm:px-2.5 sm:py-1.5 sm:text-[10px]",
                     isSelected
-                      ? "border-signal bg-signal text-signal-ink shadow-[0_0_0_4px_rgba(117,245,207,0.16)]"
+                      ? "border-signal bg-signal text-signal-ink shadow-[0_0_0_4px_rgba(244,63,94,0.18)]"
                       : reached
                         ? "border-signal/70 bg-canvas text-signal"
                         : beyond
