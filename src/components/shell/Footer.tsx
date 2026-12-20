@@ -34,7 +34,7 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="relative mt-auto border-t border-line bg-canvas/60">
+    <footer className="no-print relative mt-auto border-t border-line bg-canvas/60">
       <div className="container-page py-14 md:py-16">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>

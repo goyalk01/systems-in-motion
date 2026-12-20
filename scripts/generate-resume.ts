@@ -1,7 +1,10 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import {
+  PDFArray,
   PDFDocument,
+  PDFName,
+  PDFString,
   StandardFonts,
   rgb,
   type PDFFont,
@@ -180,19 +183,45 @@ async function buildPdf(): Promise<{ bytes: Uint8Array; pages: number; finalY: n
     if (y - height < MARGIN_BOTTOM) addPage();
   }
 
+  function addLink(url: string, rect: [number, number, number, number]) {
+    const annotation = doc.context.register(
+      doc.context.obj({
+        Type: "Annot",
+        Subtype: "Link",
+        Rect: rect,
+        Border: [0, 0, 0],
+        A: { Type: "Action", S: "URI", URI: PDFString.of(url) },
+      }),
+    );
+    let annots = page.node.Annots();
+    if (!annots) {
+      annots = doc.context.obj([]) as PDFArray;
+      page.node.set(PDFName.of("Annots"), annots);
+    }
+    annots.push(annotation);
+  }
+
   function drawText(
     text: string,
     x: number,
     font: PDFFont,
     size: number,
     color = ink,
-    options: { rightAligned?: boolean; yOffset?: number } = {},
+    options: {
+      rightAligned?: boolean;
+      yOffset?: number;
+      link?: string;
+    } = {},
   ) {
     const baseline = y - size + (options.yOffset ?? 0);
+    const textWidth = font.widthOfTextAtSize(text, size);
     const drawX = options.rightAligned
-      ? PAGE_WIDTH - MARGIN_X - font.widthOfTextAtSize(text, size)
+      ? PAGE_WIDTH - MARGIN_X - textWidth
       : x;
     page.drawText(text, { x: drawX, y: baseline, size, font, color });
+    if (options.link) {
+      addLink(options.link, [drawX, y - size - 1, drawX + textWidth, y + 1]);
+    }
   }
 
   function line(
@@ -287,14 +316,51 @@ async function buildPdf(): Promise<{ bytes: Uint8Array; pages: number; finalY: n
   line(profile.location, MARGIN_X, fonts.regular, 7.8, muted, {
     leading: 10.4,
   });
-  line(
-    `${profile.email} · github.com/goyalk01 · linkedin.com/in/krish-goyal-b58a31320 · leetcode.com/u/Goyalk`,
-    MARGIN_X,
-    fonts.regular,
-    7.7,
-    ink2,
-    { leading: 9.8 },
-  );
+  ensure(9.8);
+  const contacts = [
+    { text: profile.email, url: `mailto:${profile.email}` },
+    {
+      text: profile.links.github.replace(/^https?:\/\//, ""),
+      url: profile.links.github,
+    },
+    {
+      text: profile.links.linkedin.replace(/^https?:\/\//, ""),
+      url: profile.links.linkedin,
+    },
+    {
+      text: profile.links.leetcode.replace(/^https?:\/\//, ""),
+      url: profile.links.leetcode,
+    },
+  ];
+  {
+    const size = 7.7;
+    const separator = " · ";
+    const separatorWidth = fonts.regular.widthOfTextAtSize(separator, size);
+    let cursorX = MARGIN_X;
+    contacts.forEach((contact, index) => {
+      if (index > 0) {
+        page.drawText(separator, {
+          x: cursorX,
+          y: y - size,
+          size,
+          font: fonts.regular,
+          color: ink2,
+        });
+        cursorX += separatorWidth;
+      }
+      const width = fonts.regular.widthOfTextAtSize(contact.text, size);
+      page.drawText(contact.text, {
+        x: cursorX,
+        y: y - size,
+        size,
+        font: fonts.regular,
+        color: ink2,
+      });
+      addLink(contact.url, [cursorX, y - size - 1, cursorX + width, y + 1]);
+      cursorX += width;
+    });
+    y -= 9.8;
+  }
   y -= 3;
   page.drawLine({
     start: { x: MARGIN_X, y },
@@ -341,7 +407,8 @@ async function buildPdf(): Promise<{ bytes: Uint8Array; pages: number; finalY: n
   }
   for (const [repoLabel, items] of repoGroups) {
     ensure(10);
-    drawText(repoLabel, MARGIN_X, fonts.bold, 7.7, ink);
+    const repoUrl = `https://github.com/${items[0].repo}`;
+    drawText(repoLabel, MARGIN_X, fonts.bold, 7.7, ink, { link: repoUrl });
     const labelWidth = fonts.bold.widthOfTextAtSize(repoLabel, 7.7);
     drawText(
       ` (${items[0].repo})`,
@@ -349,14 +416,11 @@ async function buildPdf(): Promise<{ bytes: Uint8Array; pages: number; finalY: n
       fonts.regular,
       7.1,
       muted,
+      { link: repoUrl },
     );
     y -= 9.5;
     for (const item of items) {
-      const suffix =
-        item.pr === 1 && item.repo.includes("Smart-Transit")
-          ? " (documentation)."
-          : ".";
-      const scope = `${item.scope.replace(/\.$/, "")}${suffix}`;
+      const scope = `${item.scope.trim().replace(/\.+$/, "")}.`;
       const parts = wrapText(
         scope,
         fonts.regular,
@@ -366,7 +430,9 @@ async function buildPdf(): Promise<{ bytes: Uint8Array; pages: number; finalY: n
       for (let i = 0; i < parts.length; i += 1) {
         ensure(9.5);
         if (i === 0) {
-          drawText(`#${item.pr}`, MARGIN_X + 6, fonts.bold, 7.2, accent);
+          drawText(`#${item.pr}`, MARGIN_X + 6, fonts.bold, 7.2, accent, {
+            link: item.href,
+          });
         }
         drawText(parts[i], MARGIN_X + 24, fonts.regular, 7.45, ink2);
         y -= 9.5;
@@ -381,7 +447,16 @@ async function buildPdf(): Promise<{ bytes: Uint8Array; pages: number; finalY: n
   for (const project of flagshipProjects) {
     const isContributor = project.role.includes("Contributor");
     ensure(19);
-    drawText(project.title, MARGIN_X, fonts.bold, 7.8, ink);
+    const githubLinks = project.evidence.filter((entry) =>
+      entry.href.startsWith("https://github.com/"),
+    );
+    const sourceUrl = (
+      githubLinks.find((entry) => !entry.href.includes("/pull/")) ??
+      githubLinks[0]
+    )?.href;
+    drawText(project.title, MARGIN_X, fonts.bold, 7.8, ink, {
+      link: sourceUrl,
+    });
     const titleWidth = fonts.bold.widthOfTextAtSize(project.title, 7.8);
     drawText(
       ` — ${isContributor ? "contributor" : "independent build"}`,

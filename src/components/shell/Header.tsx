@@ -69,7 +69,7 @@ export function Header({ entries }: { entries: SearchEntry[] }) {
     <>
       <header
         className={cx(
-          "sticky top-0 z-50 transition-colors duration-300",
+          "no-print sticky top-0 z-50 transition-colors duration-300",
           scrolled
             ? "border-b border-line bg-canvas/80 backdrop-blur-md"
             : "border-b border-transparent bg-transparent",

@@ -13,7 +13,7 @@ export function RouteScan() {
     <div
       key={pathname}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[65] h-px overflow-hidden"
+      className="no-print pointer-events-none fixed inset-x-0 top-0 z-[65] h-px overflow-hidden"
     >
       <div className="route-scan h-full w-full bg-signal" />
     </div>
